@@ -18,6 +18,6 @@ Die Seite ist rein statisch: HTML und CSS, ohne externe Schriften, Skripte oder 
 | `ueber-mich.html` (`/ueber-mich`) | Über den Entwickler Florian Fenzl (`floriancode.de`), Portrait & Motivation hinter OpenEmployed |
 | `style.css`, `bilder/` | Designsystem (Light/Dark Mode), Screenshots, Logo & Entwickler-Portrait |
 | `.htaccess` | Apache: HTTPS ohne www, URLs ohne `.html`, strenge Sicherheits-Header (CSP), Caching |
-| `sitemap.xml`, `robots.txt` | Suchmaschinen-Indexierung aller Unterseiten |
+| `sitemap.xml`, `robots.txt`, `llms.txt` | Suchmaschinen-Indexierung und strukturierte Übersicht für KI-Assistenten/LLMs |
 
 **Veröffentlichen:** Den Inhalt des Repos auf den Webspace laden (Apache mit `mod_rewrite`). `README.md` und `.git` werden über die `.htaccess` gesperrt.

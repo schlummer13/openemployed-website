@@ -1,0 +1,61 @@
+# OpenEmployed
+
+> Selbst gehostete, GoBD-konforme Open-Source-Unternehmenssoftware (AGPL-3.0) für Deutschland – ohne Abo. Vereint Rechnungen (XRechnung 3.0 & ZUGFeRD), doppelte Buchführung (SKR03/SKR04), Open Banking (PSD2, Wise, FinTS), Lohnabrechnung (amtlicher BMF-PAP & automatische SV-Werte), Personal, Terminkalender mit 1-Klick-Rechnung, mehrere Niederlassungen, digitale Signaturen (Documenso) und Steuern (ELSTER) in einem System.
+
+OpenEmployed richtet sich an **Einzelunternehmen (inkl. Kleinunternehmer nach § 19 UStG), Freiberufler (§ 18 EStG), GbR, UG (haftungsbeschränkt) und GmbH**. Alle Daten liegen auf dem eigenen Server – inklusive optionaler lokaler KI-Belegerkennung (Ollama), damit kein Beleg das Unternehmen verlässt.
+
+## Projekt auf einen Blick
+
+- Webseite: https://openemployed.de/
+- Quellcode (App): https://github.com/schlummer13/openemployed
+- Quellcode (Webseite): https://github.com/schlummer13/openemployed-website
+- Lizenz: GNU Affero General Public License v3.0 (AGPL-3.0)
+- Lizenzkosten: 0 € (nur Kosten für den eigenen Server)
+- Aktuelle Version: 0.9.0
+- Entwickler: Florian Fenzl (Düsseldorf, https://floriancode.de/)
+- Sprache & Zielmarkt: Deutsch (Deutschland – HGB, AO, UStG, EStG, SGB IV, GoBD, EN 16931)
+
+## Handbuch & Tutorials
+
+- [Startseite](https://openemployed.de/): Überblick, Funktionen, Architektur, Entwickler-Vorstellung und FAQ
+- [Handbuch & Übersicht](https://openemployed.de/handbuch): Lernpfad über alle 7 Kapitel und Begriffs-Glossar (GoBD, Mandant vs. Niederlassung, § 19 UStG, EÜR, Ist-Versteuerung)
+- [01 · Installation, Einrichtung & Rechtsformen](https://openemployed.de/tutorial-erste-schritte): Docker-Setup lokal (Mailpit & Demodaten) und produktiv, Mindestanforderungen, 6-Schritte-Assistent, alle 5 Rechtsformen, Kleinunternehmerregelung (§ 19 UStG inkl. 25.000 €/100.000 € Monitor), EÜR (§ 4 Abs. 3 EStG) und Ist-Versteuerung (§ 20 UStG)
+- [02 · Terminkalender, Vertrieb, E-Rechnung & Signaturen](https://openemployed.de/tutorial-kalender-rechnungen): Terminkalender (Monat/Woche/Liste) mit Kunden-, Standort- & Produktzuordnung, Konfliktprüfung, `.ics`-Export, 1-Klick- & Sammelrechnung, Pipeline, Angebote, Abo-Verträge, XRechnung 3.0 & ZUGFeRD/Factur-X (auch für § 19 UStG), Peppol, Fremdwährungen (EZB), Documenso-Signaturen & Formvorschriften, Kundenportal & 3-stufiges Mahnwesen
+- [03 · Mehrere Niederlassungen & Standort-Controlling](https://openemployed.de/tutorial-niederlassungen): Filialen/Standorte unter einer Firma, Kostenstellen & Leiter, Standort-Controlling & Detailreports, Standort-BWA inkl. automatisch aufgeteilter Lohnbuchungen, Journal- & SuSa-Filter
+- [04 · Buchhaltung, Belege, Open Banking & DATEV](https://openemployed.de/tutorial-buchhaltung-banking): SKR03/SKR04, IMAP-Belegpostfach, Handy-Erfassung, lokale KI (Ollama/Qwen), Lieferanten-Regeln, Bewirtung 70/30 & § 13b, Open Banking / PSD2 (Enable Banking & GoCardless für N26, Revolut, Qonto, ING, DKB u. v. m.), Wise Business API, FinTS/HBCI + TAN, CAMT.053/MT940/N26-CSV, SEPA (`pain.001` & `pain.008`), Anlagen & AfA, DATEV-EXTF-Export, Monats- & Jahresabschluss
+- [05 · Lohnabrechnung, automatische SV-Werte & Personal](https://openemployed.de/tutorial-lohn-personal): Mitarbeiterstamm, Lohnlauf nach amtlichem BMF-Programmablaufplan, Midijob (§ 20a SGB IV), Minijob, Werkstudent, GF-Gehälter, Dienstwagen, Pfändung (§ 850c ZPO), automatischer Abruf von SV-Rechengrößen & Krankenkassen-Zusatzbeiträgen (JSON-Feed & amtliche ITSG-XML nach § 98a SGB IV), DEÜV, Beitragsnachweise, Lohnsteuerbescheinigung, Stempeluhr, Arbeitszeitkonto, Urlaub & Feiertage aller 16 Bundesländer, digitale Personalakte & Mitarbeiter-Portal
+- [06 · Steuern, ELSTER, Rust-Ledger & GoBD-Archiv](https://openemployed.de/tutorial-steuern-gobd): UStVA (Soll- & Ist-Versteuerung § 20 UStG inkl. Teilzahlungen), Kleinunternehmer-UStVA & § 13b, ELSTER-Versand (ERiC), ZM, rechtsformabhängige Ertragsteuerschätzung (KSt/GewSt, § 32a EStG, § 35 GewSt-Anrechnung, Freiberufler-Befreiung, EÜR), Rust-Ledger mit SHA-256-Hash-Kette, revisionssicheres Archiv, S3 Object Lock / WebDAV & GoBD-Export (Z3)
+- [07 · Automatisierungen, Workflows, API, Rollen & Betrieb](https://openemployed.de/tutorial-automatisierung-betrieb): Eingebaute Hintergrundjobs, Workflow-Baukasten (Ereignisse, Cron, Wenn/Sonst, E-Mail, HTTP, isolierte Python-Sandbox), REST-API & signierte Webhooks, Rollenmatrix, SSO/OIDC & TOTP-2FA, Multi-Mandanten, Projekte/Zeiten/Reisekosten/Budgets, Backups, Restore & Updates
+
+## Server-Mindestanforderungen (anbieterneutral)
+
+- Minimum (ohne lokale KI, `AI_PROVIDER=none`): 2 vCPU, 4 GB RAM, 40 GB SSD/NVMe, 64-Bit-Linux mit Docker & Docker Compose v2
+- Empfohlen (zuverlässiger Dauerbetrieb inkl. Documenso & Backups): 4 vCPU, 8 GB RAM, 100 GB SSD/NVMe
+- Mit lokaler KI auf CPU (`qwen2.5vl:3b`): 8 vCPU, 16 GB RAM, 150+ GB SSD/NVMe
+- Mit lokaler KI schnell (`qwen2.5vl:7b`): 8+ vCPU + GPU (≥ 12 GB VRAM), 16–24 GB RAM, 250+ GB SSD/NVMe
+
+## Architektur & Stack
+
+- Frontend: Next.js 16, React, TypeScript, Tailwind CSS 4
+- Backend: Python 3.12, FastAPI, SQLAlchemy (async), Alembic
+- Festschreibung (GoBD): Rust (`ledger`-Service mit eigener DB-Rolle, lückenlosen Nummernkreisen und SHA-256-Hash-Kette)
+- Datenbank: PostgreSQL 17
+- Lokale KI (optional): Ollama (`qwen2.5vl`)
+- Workflow-Sandbox: Isolierter Python-Container ohne Dateisystem- und internen Netzwerkzugriff
+- Digitale Signaturen: Documenso (selbst gehostet, automatisch vorverbunden)
+- Betrieb: Docker Compose, nginx/Caddy Reverse-Proxy, automatisierte tägliche Backups
+
+## Über den Entwickler
+
+- [Über Florian Fenzl & die Entstehung von OpenEmployed](https://openemployed.de/ueber-mich): Hintergrund, Architektur-Prinzipien und Motivation hinter dem Projekt
+- Portfolio: https://floriancode.de/
+- GitHub: https://github.com/schlummer13
+- LinkedIn: https://www.linkedin.com/in/florian-fenzl-it
+- Kontakt: https://floriancode.de/contact/
+
+## Optional
+
+- [Sitemap](https://openemployed.de/sitemap.xml): Alle indexierten URLs
+- [Betriebs-Dokumentation im Repo](https://github.com/schlummer13/openemployed/blob/main/docs/betrieb.md): Detaillierte Installations-, Backup-, E-Mail-, KI- und ELSTER-Anleitung
+- [GoBD-Verfahrensdokumentation](https://github.com/schlummer13/openemployed/blob/main/docs/verfahrensdokumentation.md): Vorlage zur Freigabe für das eigene Unternehmen
+- [Sicherheitsrichtlinie](https://github.com/schlummer13/openemployed/blob/main/SECURITY.md): Vertrauliche Meldung von Sicherheitslücken
