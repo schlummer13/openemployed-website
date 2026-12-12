@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenEmployed – Buchhaltung, Lohn & Personal. Selbst gehostet. Ohne Abo.</title>
-  <meta name="description" content="OpenEmployed ist Open-Source-Software für Selbstständige, UG und GmbH: Rechnungen, Buchhaltung, Lohn, Personal, Verträge und Steuern – selbst gehostet, GoBD-konform und ohne Abo.">
+  <title>OpenEmployed – Buchhaltung, Lohn, Kalender & Standorte. Selbst gehostet. Ohne Abo.</title>
+  <meta name="description" content="OpenEmployed ist Open-Source-Software für Einzelunternehmen (inkl. Kleinunternehmer § 19 UStG), Freiberufler, GbR, UG und GmbH: Rechnungen, Terminkalender, Niederlassungen, Open Banking (N26, Wise, FinTS), Buchhaltung, Lohn & Steuern – selbst gehostet und GoBD-konform.">
   <link rel="canonical" href="https://openemployed.de/">
   <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0d6662">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://openemployed.de/">
   <meta property="og:title" content="OpenEmployed – Deine ganze Firma. Auf deinem Server. Ohne Abo.">
-  <meta property="og:description" content="Rechnungen, Buchhaltung, Lohn, Personal, Verträge und Steuern für Selbstständige, UG und GmbH – Open Source und GoBD-konform.">
+  <meta property="og:description" content="Rechnungen, Buchhaltung, Lohn, Terminkalender, Niederlassungen, Open Banking und Steuern für Einzelunternehmen, Freiberufler, GbR, UG und GmbH – Open Source und GoBD-konform.">
   <meta property="og:image" content="https://openemployed.de/bilder/dashboard-light.png">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,8 @@
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
       <a href="#funktionen">Funktionen</a>
-      <a href="#lohn">Lohn</a>
+      <a href="#lohn">Lohn &amp; SV</a>
+      <a href="#praxis">Kalender &amp; Standorte</a>
       <a href="#sicherheit">Sicherheit</a>
       <a href="#start">Installation</a>
       <a href="#faq">FAQ</a>
@@ -42,8 +43,8 @@
     <div class="wrap hero-inner">
       <span class="pill">Open Source · AGPL-3.0 · Version 0.9.0</span>
       <h1>Deine ganze Firma.<br><span class="grad">Auf deinem Server.</span> Ohne Abo.</h1>
-      <p class="lead">Rechnungen, Buchhaltung, <b>Lohn</b>, Personal, Verträge und Steuern für Selbstständige, UG und GmbH –
-        in einem System, GoBD-konform und offen bis zur letzten Zeile.</p>
+      <p class="lead">Rechnungen, Buchhaltung, <b>Lohn</b>, <b>Terminkalender</b>, <b>Niederlassungen</b>, Open Banking und Steuern
+        für <b>Einzelunternehmen (inkl. § 19 UStG), Freiberufler, GbR, UG und GmbH</b> – in einem System, GoBD-konform und offen bis zur letzten Zeile.</p>
       <div class="cta">
         <a class="btn" href="#start">In 5 Minuten ausprobieren</a>
         <a class="btn btn-ghost" href="https://github.com/schlummer13/openemployed">Quellcode auf GitHub</a>
@@ -51,8 +52,8 @@
       <ul class="facts" aria-label="Kurzfakten">
         <li><b>0 €</b><span>Lizenzkosten</span></li>
         <li><b>100 %</b><span>deine Daten</span></li>
+        <li><b>5</b><span>Rechtsformen + § 19</span></li>
         <li><b>~4 ms</b><span>Antwortzeit</span></li>
-        <li><b>445</b><span>automatische Tests</span></li>
       </ul>
     </div>
     <div class="wrap">
@@ -77,16 +78,16 @@
       <div class="grid3">
         <article class="card"><div class="ico">🔒</div><h3>Deine Daten bleiben bei dir</h3>
           <p>Läuft komplett auf deinem Server. Sogar die KI-Belegerkennung arbeitet lokal – kein Beleg verlässt das Haus.</p></article>
-        <article class="card"><div class="ico">🧾</div><h3>Lohn wie vom Finanzamt</h3>
-          <p>Lohnsteuer nach dem amtlichen Programmablaufplan 2026, gegen den BMF-Rechner geprüft.</p></article>
-        <article class="card"><div class="ico">⚡</div><h3>Schnell und stabil</h3>
-          <p>Übersicht in ~4 ms, 500 parallele Anfragen ohne Fehler, Healthchecks und Selbstheilung für jeden Dienst.</p></article>
+        <article class="card"><div class="ico">🧾</div><h3>Lohn &amp; SV immer aktuell</h3>
+          <p>Lohnsteuer nach amtlichem BMF-Programmablaufplan. SV-Rechengrößen &amp; Krankenkassen-Zusatzbeiträge aktualisieren sich automatisch per Feed oder ITSG-XML – ohne Update.</p></article>
+        <article class="card"><div class="ico">🏢</div><h3>Alle Rechtsformen &amp; Standorte</h3>
+          <p>Einzelunternehmen, Freiberufler, GbR, UG und GmbH inkl. Kleinunternehmer (§ 19 UStG), EÜR, Ist-Versteuerung und mehrere Niederlassungen unter einer Firma.</p></article>
         <article class="card"><div class="ico">📜</div><h3>GoBD von Anfang an</h3>
           <p>Unveränderbares Journal mit Hash-Kette, Audit-Protokoll, Aufbewahrungsfristen und revisionssicherer Spiegelung.</p></article>
-        <article class="card"><div class="ico">✍️</div><h3>Verträge rechtssicher</h3>
-          <p>Documenso ist automatisch verbunden. Das System prüft die Formvorschrift und schlägt den richtigen Weg vor.</p></article>
+        <article class="card"><div class="ico">🏦</div><h3>Klassische Banken &amp; Neobanken</h3>
+          <p>FinTS/HBCI für Sparkassen &amp; Volksbanken plus Open Banking (PSD2 via Enable Banking &amp; GoCardless) für N26, Revolut, Qonto, ING, DKB sowie Wise API.</p></article>
         <article class="card"><div class="ico">🇩🇪</div><h3>Gemacht für Deutschland</h3>
-          <p>XRechnung, ZUGFeRD, Peppol, ELSTER, SEPA, DATEV, SKR03/04 und Feiertage aller Bundesländer – komplett auf Deutsch.</p></article>
+          <p>XRechnung 3.0 &amp; ZUGFeRD (auch für § 19 UStG), Peppol, ELSTER, SEPA, DATEV, SKR03/04 und Feiertage aller Bundesländer – komplett auf Deutsch.</p></article>
       </div>
     </div>
   </section>
@@ -95,18 +96,21 @@
     <div class="wrap">
       <div class="intro">
         <h2>Alles, was ein Unternehmen braucht</h2>
-        <p>Von der ersten Anfrage bis zum Jahresabschluss – ohne Medienbruch.</p>
+        <p>Von der ersten Anfrage über Termin und Rechnung bis zum Jahresabschluss – ohne Medienbruch.</p>
       </div>
       <div class="features">
-        <div class="feature"><h3>Vertrieb</h3><p>Pipeline von Lead über Angebot bis Vertrag, Angebote mit Online-Annahme, Abo-Verträge mit automatischer Abrechnung, Kundenportal.</p></div>
-        <div class="feature"><h3>Rechnungen</h3><p>E-Rechnung als XRechnung 3.0 und ZUGFeRD/Factur-X, Versand per E-Mail oder Peppol, Auslandskunden mit Reverse-Charge, Fremdwährungen mit EZB-Kurs, Mahnwesen.</p></div>
-        <div class="feature"><h3>Belege</h3><p>Belegpostfach per IMAP, Handy-Erfassung, Lieferanten-Regeln und lokale KI-Erkennung mit Ollama.</p></div>
-        <div class="feature"><h3>Buchhaltung</h3><p>Doppelte Buchführung SKR03/SKR04, Bankimport (CAMT, MT940, CSV, FinTS), Anlagen und AfA, DATEV-Import und -Export, Monats- und Jahresabschluss.</p></div>
-        <div class="feature"><h3>Steuern</h3><p>Umsatzsteuer-Voranmeldung mit ELSTER-Versand, Zusammenfassende Meldung, Dauerfristverlängerung, KSt- und GewSt-Vorauszahlungen, BWA mit Vorjahresvergleich.</p></div>
-        <div class="feature"><h3>Zahlungsverkehr</h3><p>SEPA-Überweisungen und -Lastschriften mit Mandatsverwaltung.</p></div>
-        <div class="feature"><h3>Personal</h3><p>Stempeluhr, Urlaub und Abwesenheiten, Feiertage im Kalender, Zeitkonto und Überstunden, On- und Offboarding, digitale Personalakte mit Vertragsvorlagen.</p></div>
-        <div class="feature"><h3>Archiv</h3><p>Revisionssicher mit Hash-Kette und Aufbewahrungsfristen, Volltextsuche, Spiegelung auf S3 mit Object Lock, WebDAV oder Festplatte, GoBD-Export mit Prüfskript.</p></div>
-        <div class="feature"><h3>Automatisierung</h3><p>Eingebaute Jobs plus eigene Workflows mit Bedingungen, E-Mail, Aufgaben, HTTP und Python in einer Sandbox, REST-API und signierte Webhooks.</p></div>
+        <div class="feature"><h3>Rechtsformen &amp; § 19 UStG</h3><p>Einzelunternehmen, Freiberufler (ohne GewSt), GbR, UG und GmbH. Durchgängige Kleinunternehmerregelung mit Umsatzgrenzen-Monitor (25.000 €/100.000 €), EÜR (§ 4 Abs. 3 EStG) und Ist-Versteuerung (§ 20 UStG).</p></div>
+        <div class="feature"><h3>Terminkalender</h3><p>Monats-, Wochen- und Listenansicht mit Kunden-, Niederlassungs- und Produkt-/Dienstleistungszuordnung, Konfliktprüfung, .ics-Export sowie 1-Klick-Rechnung und Sammelrechnung.</p></div>
+        <div class="feature"><h3>Niederlassungen</h3><p>Mehrere Filialen und Standorte unter einer Firma mit Kostenstelle, Standort-Controlling, Vergleichs-Charts, Standort-BWA (inkl. aufgeteilter Lohnbuchungen) und Journal-Filter.</p></div>
+        <div class="feature"><h3>Vertrieb &amp; Signaturen</h3><p>Pipeline von Lead über Angebot bis Vertrag, Angebote mit Online-Annahme, Abo-Verträge mit automatischer Abrechnung, Kundenportal und digitale Signaturen über Documenso.</p></div>
+        <div class="feature"><h3>Rechnungen</h3><p>E-Rechnung als XRechnung 3.0 und ZUGFeRD/Factur-X (EN 16931 geprüft, auch für Kleinunternehmer), Versand per E-Mail oder Peppol, EU-Reverse-Charge, Drittland, Fremdwährungen mit EZB-Kurs, Mahnwesen.</p></div>
+        <div class="feature"><h3>Belege</h3><p>Belegpostfach per IMAP, Handy-Erfassung, Lieferanten-Regeln, lokale KI-Erkennung mit Ollama sowie automatische Bewirtungs- (70/30) und §-13b-Reverse-Charge-Logik.</p></div>
+        <div class="feature"><h3>Buchhaltung &amp; Banking</h3><p>Doppelte Buchführung SKR03/SKR04 mit Standort-Filter, Open Banking / PSD2 (N26, Revolut, Qonto, ING, DKB), Wise Business API, FinTS/HBCI, CAMT/MT940/CSV, Anlagen &amp; AfA, DATEV-Export, Monats- &amp; Jahresabschluss.</p></div>
+        <div class="feature"><h3>Steuern</h3><p>UStVA (Soll- oder Ist-Versteuerung § 20 UStG) mit ELSTER-Versand, ZM, Dauerfristverlängerung, rechtsformgerechte Ertragsteuerschätzung (KSt/GewSt oder ESt nach § 32a inkl. § 35 GewSt-Anrechnung), BWA.</p></div>
+        <div class="feature"><h3>Zahlungsverkehr</h3><p>SEPA-Überweisungen (pain.001) und -Lastschriften (pain.008) mit Mandatsverwaltung und automatischem Zahlungsabgleich.</p></div>
+        <div class="feature"><h3>Personal</h3><p>Stempeluhr, Urlaub und Abwesenheiten, Feiertage aller Bundesländer, Zeitkonto und Überstunden, On- und Offboarding, digitale Personalakte mit Vertragsvorlagen.</p></div>
+        <div class="feature"><h3>Archiv</h3><p>Revisionssicher mit Hash-Kette und Aufbewahrungsfristen, Volltextsuche, Spiegelung auf S3 mit Object Lock, WebDAV oder Festplatte, GoBD-Export (Z3) mit Prüfskript.</p></div>
+        <div class="feature"><h3>Automatisierung</h3><p>Eingebaute Jobs (inkl. Open-Banking-Abruf &amp; SV-Werte-Sync) plus eigene Workflows mit Bedingungen, E-Mail, Aufgaben, HTTP und Python in einer Sandbox, REST-API und signierte Webhooks.</p></div>
       </div>
     </div>
   </section>
@@ -114,30 +118,56 @@
   <section class="section" id="lohn">
     <div class="wrap split">
       <div>
-        <span class="eyebrow">Lohnabrechnung</span>
+        <span class="eyebrow">Lohnabrechnung &amp; automatische SV-Werte</span>
         <h2>Gehälter abrechnen – ohne Lohnbüro</h2>
-        <p>Die Lohnsteuer wird nach dem <b>amtlichen Programmablaufplan 2026</b> berechnet und ist gegen den Rechner des
-          Bundesfinanzministeriums geprüft. Die Entgeltabrechnung enthält alle gesetzlichen Pflichtangaben.</p>
+        <p>Die Lohnsteuer wird nach dem <b>amtlichen BMF-Programmablaufplan</b> berechnet und gegen den Rechner des
+          Bundesfinanzministeriums geprüft. Aktuelle <b>Sozialversicherungswerte und Krankenkassen-Zusatzbeiträge</b> werden
+          automatisch bezogen – ohne dass du jedes Jahr ein Software-Update einspielen musst.</p>
         <ul class="checks">
           <li>Festgehalt, Stundenlohn, Minijob, Midijob (Übergangsbereich) und Werkstudenten</li>
-          <li>Sonderzahlungen, Sachbezüge, Dienstwagen und steuerfreie Zuschüsse</li>
-          <li>Pfändung nach § 850c ZPO</li>
+          <li>Automatischer Abruf von SV-Rechengrößen &amp; Krankenkassen per JSON-Feed oder amtlicher ITSG-XML (§ 98a SGB IV)</li>
+          <li>Sonderzahlungen, Sachbezüge, Dienstwagen, steuerfreie Zuschüsse &amp; Pfändung (§ 850c ZPO)</li>
           <li>DEÜV-Meldungen, Beitragsnachweise und Lohnsteuerbescheinigung</li>
-          <li>Automatische Lohnbuchung und Mitarbeiter-Portal für Abrechnungen</li>
+          <li>Automatische Lohnbuchung (pro Niederlassung aufgeteilt) und Mitarbeiter-Portal</li>
         </ul>
       </div>
       <div class="panel">
         <div class="row"><span>Bruttolohn</span><b>3.500,00 €</b></div>
-        <div class="row"><span>Lohnsteuer (PAP 2026)</span><b>amtlich</b></div>
-        <div class="row"><span>Sozialversicherung</span><b>aktuelle Sätze</b></div>
+        <div class="row"><span>Lohnsteuer (BMF-PAP)</span><b>amtlich geprüft</b></div>
+        <div class="row"><span>SV-Werte &amp; Kassen</span><b>Auto-Sync (ITSG / Feed)</b></div>
         <div class="row"><span>Meldungen</span><b>DEÜV · Beitragsnachweis</b></div>
-        <div class="row total"><span>Buchung</span><b>automatisch</b></div>
+        <div class="row total"><span>Lohnbuchung</span><b>automatisch je Standort</b></div>
         <p class="note">Beispielhafte Darstellung</p>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="sicherheit">
+  <section class="section alt" id="praxis">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Termine, Standorte &amp; Open Banking</span>
+        <h2>Vom Kundentermin mit einem Klick zur fertigen Rechnung</h2>
+        <p>Plane Termine in der Monats-, Wochen- oder Listenansicht, ordne direkt <b>Kunden, Niederlassung sowie Dienstleistungen &amp; Produkte</b>
+          zu und erzeuge daraus per Klick eine Einzel- oder Sammelrechnung – inklusive B2B/B2C- und Kleinunternehmer-Steuerlogik.</p>
+        <ul class="checks">
+          <li>Terminkalender mit Konfliktprüfung, Status-Tracking und <code>.ics</code>-Kalenderexport</li>
+          <li>Mehrere Niederlassungen unter einer Firma mit eigener Standort-BWA und Vergleichs-Controlling</li>
+          <li>Direkte Bankanbindung auch ohne FinTS: N26, Revolut, Qonto, ING &amp; DKB über PSD2 sowie Wise API</li>
+          <li>Komplette Kleinunternehmerregelung (§ 19 UStG), EÜR (§ 4 Abs. 3 EStG) und Ist-Versteuerung (§ 20 UStG)</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="row"><span>Termin</span><b>Beratung &amp; Wartung · Filiale Nord</b></div>
+        <div class="row"><span>Leistungen</span><b>2 Std. Service · 1 × Ersatzteil</b></div>
+        <div class="row"><span>Steuerlogik</span><b>B2B / B2C / § 19 UStG automatisch</b></div>
+        <div class="row"><span>Bankabgleich</span><b>N26 · Wise · PSD2 · FinTS</b></div>
+        <div class="row total"><span>Abrechnung</span><b>1-Klick- &amp; Sammelrechnung →</b></div>
+        <p class="note">Beispielhafter Ablauf</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sicherheit">
     <div class="wrap">
       <div class="intro">
         <h2>Sicher und nachvollziehbar</h2>
@@ -151,7 +181,7 @@
     </div>
   </section>
 
-  <section class="section" id="start">
+  <section class="section alt" id="start">
     <div class="wrap split">
       <div>
         <span class="eyebrow">Installation</span>
@@ -177,7 +207,7 @@ make demo</code></pre>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap">
       <div class="intro">
         <h2>Technik, die man versteht</h2>
@@ -195,13 +225,17 @@ make demo</code></pre>
     </div>
   </section>
 
-  <section class="section" id="faq">
+  <section class="section alt" id="faq">
     <div class="wrap narrow">
       <h2 class="center">Häufige Fragen</h2>
       <details><summary>Was kostet OpenEmployed?</summary>
         <p>Nichts. Die Software ist Open Source unter der AGPL-3.0. Kosten entstehen nur für deinen Server.</p></details>
       <details><summary>Für wen ist OpenEmployed gedacht?</summary>
-        <p>Für Selbstständige, UG und GmbH in Deutschland, die Rechnungen, Buchhaltung, Lohn und Personal an einem Ort haben und ihre Daten selbst kontrollieren möchten.</p></details>
+        <p>Für Einzelunternehmen (inkl. Kleinunternehmer nach § 19 UStG), Freiberufler, GbR, UG und GmbH in Deutschland – egal ob Solo-Selbstständig oder Unternehmen mit mehreren Niederlassungen und Mitarbeitern.</p></details>
+      <details><summary>Funktioniert die Bankanbindung auch mit N26, Revolut oder Wise?</summary>
+        <p>Ja. Neben klassischem FinTS/HBCI unterstützt OpenEmployed Open Banking (PSD2 über Enable Banking und GoCardless) für Neobanken wie N26, Revolut, Qonto, ING und DKB, eine direkte Wise Business API sowie den Import von CAMT.053, MT940 und CSV (inkl. N26-Format).</p></details>
+      <details><summary>Muss ich für neue Sozialversicherungswerte jedes Jahr updaten?</summary>
+        <p>Nein. Beitragsbemessungsgrenzen, Beitragssätze, Mindestlohn und Krankenkassen-Zusatzbeiträge liegen in der Datenbank und können automatisch per JSON-Feed oder amtlicher ITSG-Stammdatendatei (XML nach § 98a SGB IV) aktualisiert werden.</p></details>
       <details><summary>Ersetzt OpenEmployed die Steuerberatung?</summary>
         <p>Nein. OpenEmployed nimmt viel Arbeit ab und erzeugt DATEV-Exporte für die Kanzlei. Abschlüsse und Meldungen solltest du mit deiner Steuerberatung abstimmen und vor dem Produktivstart einen Monat parallel abrechnen.</p></details>
       <details><summary>Wo liegen meine Daten?</summary>

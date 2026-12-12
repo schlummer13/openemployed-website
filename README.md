@@ -1,6 +1,6 @@
 # openemployed.de
 
-Webseite von [OpenEmployed](https://github.com/schlummer13/openemployed): selbst gehostete Buchhaltung, Rechnungen, Lohn und Personal für Selbstständige, UG und GmbH.
+Webseite von [OpenEmployed](https://github.com/schlummer13/openemployed): selbst gehostete Buchhaltung, Rechnungen, Lohn, Terminkalender, Niederlassungen, Open Banking und Steuern für Einzelunternehmen (inkl. Kleinunternehmer § 19 UStG), Freiberufler, GbR, UG und GmbH.
 
 Die Seite ist rein statisch: HTML und CSS, ohne externe Schriften, Skripte oder Tracker.
 

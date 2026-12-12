@@ -158,7 +158,7 @@ details p { margin: 0 0 18px; }
   .feature:nth-child(3n) { border-right: 1px solid var(--border); }
   .feature:nth-child(2n) { border-right: 0; }
   .feature:nth-last-child(-n+3) { border-bottom: 1px solid var(--border); }
-  .feature:nth-last-child(-n+1) { border-bottom: 0; }
+  .feature:nth-last-child(-n+2) { border-bottom: 0; }
   .split { grid-template-columns: 1fr; gap: 36px; }
   .nav-links { display: none; }
   .nav-inner { justify-content: space-between; }
