@@ -27,13 +27,21 @@
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
       <a href="#funktionen">Funktionen</a>
-      <a href="#lohn">Lohn &amp; SV</a>
-      <a href="#praxis">Kalender &amp; Standorte</a>
-      <a href="#sicherheit">Sicherheit</a>
+      <a href="/handbuch">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
       <a href="#start">Installation</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="#funktionen">Funktionen</a>
+      <a href="/handbuch">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="#start">Installation</a>
+      <a href="#faq">FAQ</a>
+    </div>
   </div>
 </header>
 
@@ -46,7 +54,8 @@
       <p class="lead">Rechnungen, Buchhaltung, <b>Lohn</b>, <b>Terminkalender</b>, <b>Niederlassungen</b>, Open Banking und Steuern
         für <b>Einzelunternehmen (inkl. § 19 UStG), Freiberufler, GbR, UG und GmbH</b> – in einem System, GoBD-konform und offen bis zur letzten Zeile.</p>
       <div class="cta">
-        <a class="btn" href="#start">In 5 Minuten ausprobieren</a>
+        <a class="btn" href="/tutorial-erste-schritte">Schritt-für-Schritt-Start</a>
+        <a class="btn btn-ghost" href="/handbuch">Handbuch &amp; Tutorials lesen</a>
         <a class="btn btn-ghost" href="https://github.com/schlummer13/openemployed">Quellcode auf GitHub</a>
       </div>
       <ul class="facts" aria-label="Kurzfakten">
@@ -167,6 +176,93 @@
     </div>
   </section>
 
+  <section class="section" id="handbuch-vorschau">
+    <div class="wrap">
+      <div class="intro">
+        <span class="eyebrow">Dokumentation &amp; Praxisleitfäden</span>
+        <h2>Das komplette OpenEmployed-Handbuch</h2>
+        <p>Jede Funktion verständlich und praxisnah erklärt – von der Docker-Installation über Kleinunternehmerregelung,
+          Terminkalender und N26-Open-Banking bis zur Lohnabrechnung und GoBD-Prüfung.</p>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href="/tutorial-erste-schritte">
+          <span class="guide-num">Kapitel 01 · Einstieg &amp; Rechtsformen</span>
+          <h3>Installation, Einrichtung &amp; alle 5 Rechtsformen</h3>
+          <p>Docker lokal &amp; produktiv, Einrichtungsassistent, Einzelunternehmen, Freiberufler, GbR, UG, GmbH, Kleinunternehmer (§ 19 UStG), EÜR &amp; Ist-Versteuerung.</p>
+          <span class="guide-more">Tutorial lesen →</span>
+        </a>
+        <a class="guide-card" href="/tutorial-kalender-rechnungen">
+          <span class="guide-num">Kapitel 02 · Tagesgeschäft</span>
+          <h3>Terminkalender, Vertrieb, E-Rechnung &amp; Signaturen</h3>
+          <p>Termine mit Kunden &amp; Leistungen verknüpfen, 1-Klick- &amp; Sammelrechnung, XRechnung 3.0 &amp; ZUGFeRD, Peppol, Documenso-Signaturen &amp; Kundenportal.</p>
+          <span class="guide-more">Tutorial lesen →</span>
+        </a>
+        <a class="guide-card" href="/tutorial-niederlassungen">
+          <span class="guide-num">Kapitel 03 · Standorte</span>
+          <h3>Mehrere Niederlassungen &amp; Standort-Controlling</h3>
+          <p>Filialen unter einer Firma verwalten, Belege/Rechnungen/Mitarbeiter zuordnen, Standort-BWA mit aufgeteilter Lohnbuchung &amp; Journal-Filter.</p>
+          <span class="guide-more">Tutorial lesen →</span>
+        </a>
+        <a class="guide-card" href="/tutorial-buchhaltung-banking">
+          <span class="guide-num">Kapitel 04 · Finanzen &amp; Banken</span>
+          <h3>Buchhaltung, Open Banking (N26, Wise, FinTS) &amp; DATEV</h3>
+          <p>SKR03/SKR04, Belegpostfach &amp; lokale KI (Ollama), PSD2 über Enable Banking &amp; GoCardless, Wise API, FinTS, SEPA, Anlagen/AfA &amp; DATEV-Export.</p>
+          <span class="guide-more">Tutorial lesen →</span>
+        </a>
+        <a class="guide-card" href="/tutorial-lohn-personal">
+          <span class="guide-num">Kapitel 05 · Team &amp; Gehalt</span>
+          <h3>Lohnabrechnung, automatische SV-Werte &amp; Personal</h3>
+          <p>Lohnlauf nach BMF-PAP, Midijob/Minijob, Dienstwagen, Pfändung, automatischer SV-/Krankenkassen-Sync (ITSG-XML/Feed), Stempeluhr &amp; Urlaub.</p>
+          <span class="guide-more">Tutorial lesen →</span>
+        </a>
+        <a class="guide-card" href="/tutorial-steuern-gobd">
+          <span class="guide-num">Kapitel 06 · Steuern &amp; Compliance</span>
+          <h3>Steuern, ELSTER, Rust-Ledger &amp; GoBD-Archiv</h3>
+          <p>UStVA (Soll &amp; Ist § 20 UStG), ELSTER/ERiC, Ertragsteuern nach Rechtsform, unveränderbare Hash-Kette, S3 Object Lock &amp; GoBD-Export Z3.</p>
+          <span class="guide-more">Tutorial lesen →</span>
+        </a>
+      </div>
+      <div class="cta mt-md">
+        <a class="btn" href="/handbuch">Alle Kapitel &amp; Tutorials im Handbuch →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="entwickler">
+    <div class="wrap">
+      <div class="dev-grid">
+        <figure class="dev-photo">
+          <img src="bilder/florian.webp" width="720" height="900" alt="Portrait von Florian Fenzl – Entwickler von OpenEmployed" loading="lazy">
+          <figcaption>Florian Fenzl · Düsseldorf · floriancode.de</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Über den Entwickler</span>
+          <h2>Warum ich OpenEmployed entwickelt habe</h2>
+          <p>Hi, ich bin <b>Florian Fenzl</b> – Director of IT &amp; Marketing und Full Stack Software Engineer aus Düsseldorf.
+            Seit meinem zehnten Lebensjahr programmiere ich und baue heute Systeme, die messbar Kosten sparen und langfristig wartbar bleiben.</p>
+          <p>In der Praxis habe ich immer wieder dasselbe erlebt: Selbstständige, Gründer und kleine Unternehmen zahlen jeden Monat
+            für fünf getrennte Werkzeuge – Buchhaltung, Lohnbüro, Signatur-Tool, Terminplanung, Zeiterfassung. Die Daten liegen
+            verstreut in fremden Clouds, jede Schnittstelle kostet extra, und wer kündigt, verliert den direkten Zugriff auf seine eigene Historie.</p>
+          <blockquote class="dev-quote">
+            „Gute Unternehmenssoftware darf keine Abo-Falle sein. Jeder Euro soll genau einmal erfasst werden –
+            auf dem eigenen Server, GoBD-konform festgeschrieben und bis zur letzten Codezeile nachvollziehbar.“
+          </blockquote>
+          <ul class="dev-tags" aria-label="Erfahrung und Schwerpunkte">
+            <li>Director of IT &amp; Marketing</li>
+            <li>5+ Jahre IT &amp; Architektur</li>
+            <li>Python · FastAPI · Rust · TypeScript</li>
+            <li>20+ interne Unternehmens-Apps</li>
+          </ul>
+          <div class="dev-actions">
+            <a class="btn" href="/ueber-mich">Mehr über mich &amp; die Entstehung</a>
+            <a class="btn btn-ghost" href="https://floriancode.de/" target="_blank" rel="noopener">floriancode.de ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/schlummer13" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="sicherheit">
     <div class="wrap">
       <div class="intro">
@@ -267,9 +363,11 @@ make demo</code></pre>
     <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
       ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
     <nav aria-label="Fußzeile">
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/">floriancode.de</a>
       <a href="https://floriancode.de/impressum/">Impressum</a>
       <a href="https://github.com/schlummer13/openemployed">GitHub</a>
-      <a href="https://github.com/schlummer13/openemployed/blob/main/docs/betrieb.md">Doku</a>
       <a href="https://github.com/schlummer13/openemployed/blob/main/SECURITY.md">Sicherheit</a>
     </nav>
   </div>

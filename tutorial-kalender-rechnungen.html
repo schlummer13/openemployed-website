@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 02: Terminkalender, Vertrieb, Rechnungen &amp; Signaturen – OpenEmployed Handbuch</title>
+  <meta name="description" content="Tutorial zu OpenEmployed Terminkalender (Kunden-, Produkt- &amp; Dienstleistungszuordnung, 1-Klick- &amp; Sammelrechnung, .ics), Vertriebspipeline, E-Rechnung (XRechnung 3.0 &amp; ZUGFeRD), Peppol, Documenso-Signaturen &amp; Mahnwesen.">
+  <link rel="canonical" href="https://openemployed.de/tutorial-kalender-rechnungen">
+  <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d6662">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="OpenEmployed Startseite">
+      <img src="bilder/logo.svg" alt="" width="36" height="36">
+      <span><b>Open</b><em>Employed</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/#funktionen">Funktionen</a>
+      <a href="/handbuch" aria-current="page">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="/#start">Installation</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="/handbuch">← Handbuch</a>
+      <a href="/tutorial-erste-schritte">1. Start</a>
+      <a href="/tutorial-kalender-rechnungen">2. Kalender</a>
+      <a href="/tutorial-niederlassungen">3. Standorte</a>
+      <a href="/tutorial-buchhaltung-banking">4. Banking</a>
+      <a href="/tutorial-lohn-personal">5. Lohn</a>
+      <a href="/tutorial-steuern-gobd">6. Steuern</a>
+      <a href="/tutorial-automatisierung-betrieb">7. Betrieb</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="/">Startseite</a> <span>/</span> <a href="/handbuch">Handbuch</a> <span>/</span> <span aria-current="page">Kapitel 02</span>
+      </nav>
+      <h1>02 · Terminkalender, Vertrieb, E-Rechnung &amp; Signaturen</h1>
+      <p class="lead">Vom ersten Kundenkontakt über den Terminkalender mit zugeordneten Dienstleistungen bis zur fertigen XRechnung, digitalen Vertragsunterschrift und automatisierten Mahnung.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" aria-label="Handbuch-Navigation">
+      <h2>Kapitel</h2>
+      <ul>
+        <li><a href="/handbuch">Übersicht &amp; Glossar</a></li>
+        <li><a href="/tutorial-erste-schritte">01 · Start &amp; Rechtsformen</a></li>
+        <li><a href="/tutorial-kalender-rechnungen" aria-current="page">02 · Kalender, Vertrieb &amp; Rechnungen</a></li>
+        <li><a href="/tutorial-niederlassungen">03 · Niederlassungen &amp; BWA</a></li>
+        <li><a href="/tutorial-buchhaltung-banking">04 · Buchhaltung, Banking &amp; DATEV</a></li>
+        <li><a href="/tutorial-lohn-personal">05 · Lohn, SV-Werte &amp; Personal</a></li>
+        <li><a href="/tutorial-steuern-gobd">06 · Steuern, ELSTER &amp; GoBD</a></li>
+        <li><a href="/tutorial-automatisierung-betrieb">07 · Workflows, API &amp; Betrieb</a></li>
+      </ul>
+      <div class="doc-toc">
+        <h2>Auf dieser Seite</h2>
+        <ul>
+          <li><a href="#kalender">Terminkalender &amp; 1-Klick-Rechnung</a></li>
+          <li><a href="#sammelrechnung">Sammelrechnung &amp; .ics-Export</a></li>
+          <li><a href="#vertrieb">Kunden, Produkte &amp; Pipeline</a></li>
+          <li><a href="#angebote-vertraege">Angebote &amp; Abo-Verträge</a></li>
+          <li><a href="#erechnung">Rechnungen, XRechnung &amp; ZUGFeRD</a></li>
+          <li><a href="#ausland">Ausland, EU &amp; Fremdwährungen</a></li>
+          <li><a href="#signaturen">Documenso-Signaturen &amp; Form</a></li>
+          <li><a href="#mahnwesen">Kundenportal &amp; Mahnwesen</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-content">
+      <h2 id="kalender">Terminkalender mit Produktzuordnung &amp; 1-Klick-Rechnung</h2>
+      <p>Unter <b>Vertrieb → Terminkalender</b> (<code>/kalender</code>) planst du Kundentermine, Einsätze, Beratungen oder Behandlungen – und rechnest sie ohne doppelte Tipparbeit direkt ab.</p>
+      <ol class="steps">
+        <li><strong>Ansicht &amp; Filter wählen</strong> Wechsle frei zwischen <b>Monatsansicht</b>, <b>Wochenansicht</b> und <b>Listenansicht</b>. Oben kannst du gezielt nach Kunde, Niederlassung oder <em>„Nur offene / nicht abgerechnete Termine“</em> filtern.</li>
+        <li><strong>Termin anlegen</strong> Klicke auf einen Tag oder <b>+ Neuer Termin</b>. Gib Titel, Datum, Start-/Endzeit (eindeutig in deutscher Zeit <code>Europe/Berlin</code>), Farbe, Status (<em>Geplant, Bestätigt, Abgeschlossen, Abgesagt</em>), optional Bearbeiter, Raum/Ort und Niederlassung ein.</li>
+        <li><strong>Kunden verknüpfen</strong> Wähle den Kunden aus deinem Kundenstamm. Firmenkunden (B2B) erhalten automatisch Nettopreise, Privatkunden (B2C) Bruttopreise – wechselst du nachträglich den Kundentyp, rechnet OpenEmployed bestehende Positionspreise sauber um.</li>
+        <li><strong>Dienstleistungen &amp; Produkte zuordnen</strong> Füge Leistungen direkt aus deinem Produktkatalog hinzu (inkl. Menge, Einheit, Steuersatz) oder erfasse freie Positionen. Bist du Kleinunternehmer (§ 19 UStG), setzt OpenEmployed alle Positionen automatisch auf 0 % USt.</li>
+        <li><strong>Konfliktprüfung beachten</strong> Überschneidet sich ein neuer Termin mit einem bestehenden (gleicher Bearbeiter oder Zeitraum), weist dich OpenEmployed direkt beim Speichern darauf hin – blockiert dich aber nicht, falls Doppelbelegungen gewollt sind.</li>
+        <li><strong>1-Klick-Rechnung erzeugen</strong> Klicke im Termin auf <b>Rechnung erstellen →</b>. OpenEmployed erstellt sofort einen vollständigen Rechnungsentwurf mit Leistungsdatum des Termins, verknüpfter Niederlassung und allen Positionen, markiert den Termin als abgerechnet (sperrt Kunden &amp; Positionen gegen Doppelabrechnung) und öffnet die Rechnung zur Prüfung.</li>
+      </ol>
+
+      <h2 id="sammelrechnung">Sammelrechnung &amp; Kalender-Export (.ics)</h2>
+      <ul>
+        <li><b>Sammelrechnung aus mehreren Terminen:</b> Ideal für Stammkunden mit mehreren Einsätzen pro Monat (z. B. Handwerk, Beratung, Agentur, Therapie). Wechsle in die <b>Listenansicht</b>, hake mehrere nicht abgerechnete Termine desselben Kunden an und klicke auf <b>Sammelrechnung erstellen</b>. Alle Positionen werden mit dem jeweiligen Termindatum im Positionstext und dem gesamten Leistungszeitraum (erster bis letzter Termin) gebündelt.</li>
+        <li><b>Kalender-Export (<code>.ics</code>):</b> Mit einem Klick auf <b>.ics exportieren</b> lädst du alle aktiven Termine deines aktuellen Filters als Standard-iCalendar-Datei herunter – importierbar in Apple Kalender, Outlook, Thunderbird oder Google Kalender.</li>
+      </ul>
+
+      <h2 id="vertrieb">Kunden, Produkte &amp; Vertriebspipeline</h2>
+      <ul>
+        <li><b>Kundenstamm (<code>/kunden</code>):</b> Verwalte B2B- und B2C-Kunden im Inland, in der EU (inkl. USt-IdNr.) und in Drittländern, mit individueller Währung, Zahlungsziel und optionaler Leitweg-ID (für Behörden/XRechnung).</li>
+        <li><b>Produkte &amp; Dienstleistungen (<code>/produkte</code>):</b> Lege wiederkehrende Leistungen, Stundensätze, Pauschalen und Artikel mit Einheit (UN/ECE-Codes wie Stunde, Stück, Tag, Pauschale), Preisbasis (Netto/Brutto) und Steuerfall an. Sie stehen sofort in Angeboten, Rechnungen, Verträgen und im Terminkalender bereit.</li>
+        <li><b>Pipeline (<code>/vertrieb</code>):</b> Verfolge Leads in den Phasen <em>Neu → Kontaktiert → Qualifiziert → Angebot → Gewonnen/Verloren</em> per Drag &amp; Drop – inklusive gewichtetem Umsatz-Forecast (Wert × Wahrscheinlichkeit).</li>
+      </ul>
+
+      <h2 id="angebote-vertraege">Angebote &amp; wiederkehrende Abo-Verträge</h2>
+      <ul>
+        <li><b>Angebote (<code>/angebote</code>):</b> Erstelle Angebote mit Bindefrist, versende sie als PDF per E-Mail und lass Kunden das Angebot online im Kundenportal annehmen. Auf Wunsch erinnert OpenEmployed automatisch an offene Angebote vor Ablauf der Frist. Mit einem Klick wird aus einem angenommenen Angebot eine Rechnung oder ein Vertrag.</li>
+        <li><b>Abo-Verträge (<code>/vertraege</code>):</b> Für Wartungsverträge, Retainer oder monatliche/quartalsweise/jährliche Abos. Der tägliche Abrechnungsjob erstellt fällige Rechnungen automatisch; die erste Rechnung bleibt als Entwurf zur Kontrolle, ab der zweiten kann OpenEmployed auf Wunsch vollautomatisch ausstellen und versenden.</li>
+      </ul>
+
+      <h2 id="erechnung">Rechnungen, XRechnung 3.0, ZUGFeRD &amp; Peppol</h2>
+      <p>Seit 2025 ist die elektronische Rechnung im deutschen B2B-Verkehr Pflicht. OpenEmployed erzeugt für <b>jede</b> ausgestellte Rechnung gleichzeitig ein klassisches PDF und eine vollwertige, normkonforme E-Rechnung nach <b>EN 16931</b>:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Format / Kanal</th><th>Wann einsetzen?</th><th>Besonderheiten in OpenEmployed</th></tr></thead>
+          <tbody>
+            <tr><td><b>ZUGFeRD / Factur-X</b></td><td>Standard für alle B2B- &amp; B2C-Rechnungen per E-Mail</td><td>Sichtbares PDF/A-3 mit eingebetteter XML-Datei – für Mensch und Buchhaltungssoftware gleichermaßen lesbar</td></tr>
+            <tr><td><b>XRechnung 3.0</b></td><td>Öffentliche Auftraggeber &amp; Behörden</td><td>Reine CII-XML mit Leitweg-ID, vor dem Versand gegen amtliche XSD- und Schematron-Regeln validiert</td></tr>
+            <tr><td><b>Peppol-Versand</b></td><td>Direkter B2B-/Behörden-Austausch ohne E-Mail</td><td>Anbindung an einen Peppol Access Point direkt unter <em>System &amp; Integrationen</em> konfigurierbar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout tip">
+        <strong>GoBD-Regel bei Rechnungen: Storno statt Löschen</strong>
+        <p>Entwürfe kannst du beliebig ändern oder löschen. Sobald du auf <b>Ausstellen &amp; festschreiben</b> klickst, vergibt das Rust-Ledger eine lückenlose Rechnungsnummer und versiegelt den Snapshot. Fehler nach Ausstellung korrigierst du rechtssicher per <b>Stornorechnung</b> (Spiegelbild) und anschließender neuer Rechnung.</p>
+      </div>
+
+      <h2 id="ausland">Auslandsrechnungen &amp; Fremdwährungen</h2>
+      <p>Für internationale Kunden wählst du je Position den passenden Steuerfall:</p>
+      <ul>
+        <li><b>EU-B2B Dienstleistung (Reverse Charge):</b> 0 % USt, automatischer Hinweis auf Übergang der Steuerschuldnerschaft, automatische Aufnahme in die Zusammenfassende Meldung (ZM) und UStVA-Kennzahl <code>21</code>.</li>
+        <li><b>Innergemeinschaftliche Lieferung (Waren EU):</b> 0 % USt, UStVA-Kennzahl <code>41</code> und ZM.</li>
+        <li><b>Drittland (z. B. Schweiz, USA, UK):</b> nicht steuerbar im Inland, UStVA-Kennzahl <code>45</code>.</li>
+        <li><b>Fremdwährungen (USD, CHF, GBP u. a.):</b> OpenEmployed holt täglich automatisch die offiziellen EZB-Referenzkurse, fakturiert in Kundenwährung und bucht in EUR inklusive automatischer Kursdifferenzen (Ertrag/Aufwand) bei Zahlungseingang.</li>
+      </ul>
+
+      <h2 id="signaturen">Digitale Signaturen mit Documenso &amp; Formvorschriften</h2>
+      <p>Documenso startet im Stack automatisch mit. Angebote, Kundenverträge, Arbeitsverträge oder hochgeladene PDFs übergibst du mit <b>Zur Signatur senden</b>. Dabei prüft OpenEmployed die deutsche <b>Formvorschrift</b>:</p>
+      <ul>
+        <li><b>Textform / formfrei:</b> Einfache oder fortgeschrittene elektronische Signatur direkt über Documenso.</li>
+        <li><b>Gesetzliche Schriftform (§ 126 BGB, z. B. Kündigung oder befristeter Arbeitsvertrag):</b> Das System warnt ausdrücklich und bietet entweder eine qualifizierte elektronische Signatur (QES über externen Vertrauensdiensteanbieter) oder den klassischen Ausdruck mit Scan-Rücklauf an.</li>
+        <li>Alle fertig signierten Dokumente werden stündlich automatisch zurücksynchronisiert und revisionssicher archiviert.</li>
+      </ul>
+
+      <h2 id="mahnwesen">Kundenportal &amp; 3-stufiges Mahnwesen</h2>
+      <ul>
+        <li><b>Kundenportal (<code>/portal</code>):</b> Kunden melden sich passwortlos per E-Mail-Einmalcode an, sehen ihre Angebote, Verträge und Rechnungen (inkl. PDF &amp; XML) und können Angebote direkt online annehmen.</li>
+        <li><b>Mahnwesen (<code>/forderungen</code>):</b> Überfällige Rechnungen durchlaufen drei konfigurierbare Stufen (Zahlungserinnerung, 1. Mahnung, 2. Mahnung) inklusive automatischer Verzugszinsen (aktueller Basiszinssatz der Bundesbank) und Mahngebühren.</li>
+      </ul>
+
+      <nav class="doc-pager" aria-label="Kapitel-Navigation">
+        <a href="/tutorial-erste-schritte"><span>← Zurück zu Kapitel 01</span><b>Installation &amp; Rechtsformen</b></a>
+        <a class="next" href="/tutorial-niederlassungen"><span>Weiter zu Kapitel 03 →</span><b>Niederlassungen &amp; Standort-BWA</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="bilder/logo.svg" alt="" width="24" height="24"><span><b>Open</b><em>Employed</em></span></div>
+    <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
+      ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
+    <nav aria-label="Fußzeile">
+      <a href="/">Startseite</a>
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/impressum/">Impressum</a>
+      <a href="https://github.com/schlummer13/openemployed">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

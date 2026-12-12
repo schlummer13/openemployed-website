@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 07: Automatisierungen, Workflows, API, Rollen &amp; Betrieb – OpenEmployed Handbuch</title>
+  <meta name="description" content="Tutorial zu eingebauten Hintergrundjobs, Workflow-Baukasten (Cron, Ereignisse, Wenn/Sonst, HTTP, Python-Sandbox), REST-API, signierten Webhooks, Rollen &amp; Rechten, 2FA, mehreren Firmen, Backups und Updates in OpenEmployed.">
+  <link rel="canonical" href="https://openemployed.de/tutorial-automatisierung-betrieb">
+  <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d6662">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="OpenEmployed Startseite">
+      <img src="bilder/logo.svg" alt="" width="36" height="36">
+      <span><b>Open</b><em>Employed</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/#funktionen">Funktionen</a>
+      <a href="/handbuch" aria-current="page">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="/#start">Installation</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="/handbuch">← Handbuch</a>
+      <a href="/tutorial-erste-schritte">1. Start</a>
+      <a href="/tutorial-kalender-rechnungen">2. Kalender</a>
+      <a href="/tutorial-niederlassungen">3. Standorte</a>
+      <a href="/tutorial-buchhaltung-banking">4. Banking</a>
+      <a href="/tutorial-lohn-personal">5. Lohn</a>
+      <a href="/tutorial-steuern-gobd">6. Steuern</a>
+      <a href="/tutorial-automatisierung-betrieb">7. Betrieb</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="/">Startseite</a> <span>/</span> <a href="/handbuch">Handbuch</a> <span>/</span> <span aria-current="page">Kapitel 07</span>
+      </nav>
+      <h1>07 · Automatisierungen, Workflows, API, Rollen &amp; Betrieb</h1>
+      <p class="lead">Wiederkehrende Routine automatisieren, eigene Workflows inklusive isolierter Python-Sandbox bauen, externe Tools per REST-API anbinden und deinen Server sicher und wartungsarm betreiben.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" aria-label="Handbuch-Navigation">
+      <h2>Kapitel</h2>
+      <ul>
+        <li><a href="/handbuch">Übersicht &amp; Glossar</a></li>
+        <li><a href="/tutorial-erste-schritte">01 · Start &amp; Rechtsformen</a></li>
+        <li><a href="/tutorial-kalender-rechnungen">02 · Kalender, Vertrieb &amp; Rechnungen</a></li>
+        <li><a href="/tutorial-niederlassungen">03 · Niederlassungen &amp; BWA</a></li>
+        <li><a href="/tutorial-buchhaltung-banking">04 · Buchhaltung, Banking &amp; DATEV</a></li>
+        <li><a href="/tutorial-lohn-personal">05 · Lohn, SV-Werte &amp; Personal</a></li>
+        <li><a href="/tutorial-steuern-gobd">06 · Steuern, ELSTER &amp; GoBD</a></li>
+        <li><a href="/tutorial-automatisierung-betrieb" aria-current="page">07 · Workflows, API &amp; Betrieb</a></li>
+      </ul>
+      <div class="doc-toc">
+        <h2>Auf dieser Seite</h2>
+        <ul>
+          <li><a href="#jobs">Eingebaute Hintergrundjobs</a></li>
+          <li><a href="#workflows">Eigener Workflow-Baukasten</a></li>
+          <li><a href="#python">Python-Sandbox in Workflows</a></li>
+          <li><a href="#api">REST-API &amp; Webhooks</a></li>
+          <li><a href="#rollen">Rollen, 2FA &amp; mehrere Firmen</a></li>
+          <li><a href="#team">Projekte, Zeiten &amp; Reisekosten</a></li>
+          <li><a href="#betrieb">Server-Betrieb, Backup &amp; Updates</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-content">
+      <h2 id="jobs">Eingebaute Hintergrundjobs</h2>
+      <p>Unter <b>Automatisierungen → Eingebaut</b> (<code>/automatisierungen</code>) siehst du alle zeitgesteuerten Systemjobs. Jeder Job läuft über PostgreSQL-Advisory-Locks höchstens einmal gleichzeitig, protokolliert jeden Lauf und lässt sich einzeln ein-/ausschalten oder sofort manuell starten:</p>
+      <ul>
+        <li><b>Vertragsabrechnung (täglich 06:00)</b> &amp; <b>Mahnlauf (täglich 07:00)</b></li>
+        <li><b>Belegpostfach (alle 15 Min.)</b> &amp; <b>Zahlungszuordnung (stündlich)</b></li>
+        <li><b>Open-Banking-Umsatzabruf</b> &amp; <b>EZB-Wechselkurse</b></li>
+        <li><b>Sozialversicherungswerte aktualisieren (montags)</b> &amp; <b>SV-Meldungen aktualisieren</b></li>
+        <li><b>GoBD-Hash-Kettenprüfung (täglich)</b>, <b>Archiv-Sync</b> &amp; <b>Archiv-Spiegelung (S3/WebDAV)</b></li>
+        <li><b>Liquiditätswächter</b> (warnt bei Unterschreiten der Mindestreserve), <b>Wochenüberblick</b> &amp; <b>Monatsbericht</b> an die Geschäftsführung</li>
+      </ul>
+
+      <h2 id="workflows">Eigene Workflows im visuellen Baukasten</h2>
+      <p>Unter <b>Automatisierungen → Eigene Workflows</b> baust du eigene Geschäftsprozesse ohne externes Zapier-/Make-Abo:</p>
+      <ol class="steps">
+        <li><strong>Auslöser festlegen</strong> Entweder ein <b>Ereignis</b> (z. B. <em>Rechnung ausgestellt, Zahlung erfasst, Beleg gebucht, Angebot angenommen, Kunde angelegt, Lohnlauf freigegeben</em>), ein <b>Zeitplan (Cron)</b> in deutscher Zeit (z. B. <code>0 8 * * 1</code> für montags 08:00) oder <b>Manuell</b>.</li>
+        <li><strong>Blöcke verketten</strong> Kombiniere <b>Wenn/Sonst-Verzweigungen</b> (bis 3 Ebenen tief), <b>Bedingungen</b>, <b>E-Mail senden</b> (automatisch als <code>.eml</code> archiviert), <b>Projekt-Aufgabe anlegen</b>, <b>HTTP-Anfragen</b> (GET/POST/PUT/PATCH/DELETE inkl. Header) und <b>Python-Code</b>.</li>
+        <li><strong>Platzhalter nutzen</strong> Greife über <code>{{data.number}}</code>, <code>{{data.total_gross}}</code>, <code>{{data.customer_name}}</code> oder Ergebnisse früherer Blöcke (<code>{{steps.schritt.result.wert}}</code>) auf alle Felder zu – eine durchsuchbare Vorschlagsliste unterstützt dich dabei.</li>
+        <li><strong>Speichern &amp; testen</strong> Führe den Workflow direkt mit Testdaten aus und prüfe das Ergebnis jedes einzelnen Blocks sofort in der Vorschau.</li>
+      </ol>
+
+      <h2 id="python">Isolierte Python-Sandbox für eigene Logik</h2>
+      <p>Für individuelle Berechnungen oder Datenaufbereitungen läuft dein Python-Block in einem eigenen, abgeschotteten Container (<code>sandbox</code>): maximal 5 Sekunden CPU, 256 MB RAM, kein Schreibzugriff aufs Dateisystem, kein Zugriff auf Datenbank, interne Netze oder <code>localhost</code>. Erlaubt sind u. a. <code>requests</code> (nur öffentliche URLs), <code>json</code>, <code>re</code>, <code>decimal</code>, <code>datetime</code>, <code>math</code> und <code>statistics</code>.</p>
+      <div class="code">
+        <div class="code-head"><i></i><i></i><i></i><span>Beispiel: Python-Schritt im Workflow</span></div>
+<pre><code><span class="c"># Großrechnung prüfen und Nachricht für Slack/Teams vorbereiten</span>
+betrag = float(data["data"].get("total_gross") or 0)
+kunde = data["data"].get("customer_name") or "Unbekannt"
+result = {
+    "vip": betrag >= 5000,
+    "text": f"Neue Rechnung über {betrag:,.2f} € an {kunde} ausgestellt."
+}</code></pre>
+      </div>
+
+      <h2 id="api">REST-API &amp; signierte Webhooks</h2>
+      <ul>
+        <li><b>REST-API:</b> Nahezu jede Funktion der Weboberfläche ist über <code>/api/…</code> erreichbar. Unter <b>System → API-Schlüssel</b> erzeugt die Geschäftsführung zeitlich begrenzte oder bereichsbezogene Schlüssel für Skripte, n8n oder eigene Frontends.</li>
+        <li><b>Signierte Webhooks:</b> Abonniere Systemereignisse per Webhook-URL – jeder Aufruf wird mit einem HMAC-SHA256-Header signiert und bei temporären Fehlern automatisch mit Backoff wiederholt.</li>
+      </ul>
+
+      <h2 id="rollen">Rollen, 2FA &amp; mehrere Firmen (Mandanten)</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Standardrolle</th><th>Zugriff</th></tr></thead>
+          <tbody>
+            <tr><td><b>Geschäftsführung (Admin)</b></td><td>Vollzugriff inkl. Benutzer, Rollen, Firmenprofil, SV-Werte-Sync, API-Schlüssel und neuer Firmen</td></tr>
+            <tr><td><b>Buchhaltung</b></td><td>Alle kaufmännischen Fachbereiche (Rechnungen, Belege, Banking, Kalender, Lohn, Steuern), keine Systemverwaltung</td></tr>
+            <tr><td><b>Steuerberater (nur lesen)</b></td><td>Lesezugriff auf alle Finanz- und Personaldaten plus DATEV- und GoBD-Export, keinerlei Schreibrechte</td></tr>
+            <tr><td><b>Mitarbeiter</b></td><td>Eigene Stempeluhr, Urlaub/Abwesenheit, Projekte &amp; Zeiterfassung – kein Einblick in Firmenfinanzen</td></tr>
+            <tr><td><b>Eigene Rollen</b></td><td>Beliebig definierbar per Rechte-Matrix (<code>kein Zugriff / lesen / bearbeiten</code> je Fachbereich)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>Anmeldung &amp; 2FA:</b> E-Mail + Passwort (mit optionaler TOTP-2FA-Pflicht via Authenticator-App/1Password und Brute-Force-Sperre nach 5 Fehlversuchen), Google, Microsoft Entra ID oder beliebiger OIDC-Provider (Keycloak, Authentik).</li>
+        <li><b>Mehrere Firmen:</b> Über den Firmenwechsler oben in der Seitenleiste verwaltest du beliebig viele rechtlich getrennte Firmen in einer Installation – komplett getrennte Buchhaltungen, aber zentrale Benutzerverwaltung.</li>
+      </ul>
+
+      <h2 id="team">Projekte, Zeiterfassung, Budgets &amp; Reisekosten</h2>
+      <ul>
+        <li><b>Projekte (<code>/projekte</code>):</b> Kanban-Boards mit frei benennbaren Spalten, Aufgaben, Verantwortlichen, Prioritäten und Niederlassungszuordnung.</li>
+        <li><b>Zeiterfassung (<code>/zeiten</code>):</b> Zeiten direkt auf Kunden/Projekte buchen und mit einem Klick in Rechnungen übernehmen.</li>
+        <li><b>Reisekosten (<code>/reisekosten</code>):</b> Verpflegungsmehraufwand (Inland/Ausland), Kilometerpauschalen (0,30 €/km) und Belege automatisiert abrechnen und verbuchen.</li>
+        <li><b>Budgets (<code>/budgets</code>):</b> Monatliche Kostenbudgets je Bereich mit Ampel-Warnung bei Überschreitung.</li>
+      </ul>
+
+      <h2 id="betrieb">Server-Betrieb, Backups, Wiederherstellung &amp; Updates</h2>
+      <p>Für einen sorgenfreien Dauerbetrieb bringt OpenEmployed alle Wartungsskripte direkt im <code>Makefile</code> mit:</p>
+      <div class="code">
+        <div class="code-head"><i></i><i></i><i></i><span>Server-Wartung</span></div>
+<pre><code><span class="c"># Sofortige, geprüfte Datenbanksicherung (zusätzlich zum täglichen Auto-Backup)</span>
+make backup
+
+<span class="c"># Sicheres Update: erst Backup → git pull → Docker-Neubau → DB-Migrationen</span>
+make update
+
+<span class="c"># Wiederherstellung aus einem Backup</span>
+./scripts/restore.sh backups/openemployed-YYYYMMDD.sql.gz</code></pre>
+      </div>
+      <div class="callout warn">
+        <strong>3-2-1-Regel für Backups</strong>
+        <p>Der integrierte Backup-Container erstellt automatisch tägliche (30), monatliche (12) und jährliche (10) geprüfte Sicherungen. Kopiere mindestens eine verschlüsselte Sicherung regelmäßig außer Haus (z. B. per S3 Object Lock, rsync oder Storage Box) – und teste das Restore einmal im Jahr.</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Kapitel-Navigation">
+        <a href="/tutorial-steuern-gobd"><span>← Zurück zu Kapitel 06</span><b>Steuern, ELSTER &amp; GoBD</b></a>
+        <a class="next" href="/ueber-mich"><span>Über den Entwickler →</span><b>Florian Fenzl &amp; die Story</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="bilder/logo.svg" alt="" width="24" height="24"><span><b>Open</b><em>Employed</em></span></div>
+    <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
+      ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
+    <nav aria-label="Fußzeile">
+      <a href="/">Startseite</a>
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/impressum/">Impressum</a>
+      <a href="https://github.com/schlummer13/openemployed">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

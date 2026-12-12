@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 01: Installation, Einrichtung &amp; Rechtsformen – OpenEmployed Handbuch</title>
+  <meta name="description" content="Schritt-für-Schritt-Anleitung für OpenEmployed: Docker-Installation lokal und auf dem Server, Einrichtungsassistent, Einzelunternehmen, Freiberufler, GbR, UG, GmbH, Kleinunternehmerregelung (§ 19 UStG), EÜR und Ist-Versteuerung.">
+  <link rel="canonical" href="https://openemployed.de/tutorial-erste-schritte">
+  <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d6662">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="OpenEmployed Startseite">
+      <img src="bilder/logo.svg" alt="" width="36" height="36">
+      <span><b>Open</b><em>Employed</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/#funktionen">Funktionen</a>
+      <a href="/handbuch" aria-current="page">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="/#start">Installation</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="/handbuch">← Handbuch</a>
+      <a href="/tutorial-erste-schritte">1. Start</a>
+      <a href="/tutorial-kalender-rechnungen">2. Kalender</a>
+      <a href="/tutorial-niederlassungen">3. Standorte</a>
+      <a href="/tutorial-buchhaltung-banking">4. Banking</a>
+      <a href="/tutorial-lohn-personal">5. Lohn</a>
+      <a href="/tutorial-steuern-gobd">6. Steuern</a>
+      <a href="/tutorial-automatisierung-betrieb">7. Betrieb</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="/">Startseite</a> <span>/</span> <a href="/handbuch">Handbuch</a> <span>/</span> <span aria-current="page">Kapitel 01</span>
+      </nav>
+      <h1>01 · Installation, Einrichtung &amp; alle Rechtsformen</h1>
+      <p class="lead">Wie du OpenEmployed in 5 Minuten lokal oder produktiv startest, den Einrichtungsassistenten abschließt und Rechtsform, Kleinunternehmerregelung (§ 19 UStG), EÜR und Ist-Versteuerung sauber konfigurierst.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" aria-label="Handbuch-Navigation">
+      <h2>Kapitel</h2>
+      <ul>
+        <li><a href="/handbuch">Übersicht &amp; Glossar</a></li>
+        <li><a href="/tutorial-erste-schritte" aria-current="page">01 · Start &amp; Rechtsformen</a></li>
+        <li><a href="/tutorial-kalender-rechnungen">02 · Kalender, Vertrieb &amp; Rechnungen</a></li>
+        <li><a href="/tutorial-niederlassungen">03 · Niederlassungen &amp; BWA</a></li>
+        <li><a href="/tutorial-buchhaltung-banking">04 · Buchhaltung, Banking &amp; DATEV</a></li>
+        <li><a href="/tutorial-lohn-personal">05 · Lohn, SV-Werte &amp; Personal</a></li>
+        <li><a href="/tutorial-steuern-gobd">06 · Steuern, ELSTER &amp; GoBD</a></li>
+        <li><a href="/tutorial-automatisierung-betrieb">07 · Workflows, API &amp; Betrieb</a></li>
+      </ul>
+      <div class="doc-toc">
+        <h2>Auf dieser Seite</h2>
+        <ul>
+          <li><a href="#voraussetzungen">Voraussetzungen</a></li>
+          <li><a href="#lokal">Lokal ausprobieren</a></li>
+          <li><a href="#server">Server-Installation</a></li>
+          <li><a href="#assistent">6-Schritte-Assistent</a></li>
+          <li><a href="#rechtsformen">Alle 5 Rechtsformen</a></li>
+          <li><a href="#kleinunternehmer">Kleinunternehmer (§ 19 UStG)</a></li>
+          <li><a href="#euer-ist">EÜR &amp; Ist-Versteuerung</a></li>
+          <li><a href="#oberflaeche">Oberfläche &amp; Demodaten</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-content">
+      <h2 id="voraussetzungen">Systemvoraussetzungen</h2>
+      <p>OpenEmployed läuft vollständig in Docker-Containern. Du brauchst keine manuelle Python-, Node- oder Rust-Installation auf dem Host.</p>
+      <ul>
+        <li><b>Docker Engine + Docker Compose v2</b> (Linux, macOS oder Windows mit WSL2)</li>
+        <li><b>Werkzeuge:</b> <code>git</code>, <code>make</code>, <code>openssl</code> und <code>python3</code></li>
+        <li><b>Hardware:</b> 2–4 GB RAM reichen für den regulären Betrieb; für lokale KI-Belegerkennung mit Ollama empfehlen sich 8 GB RAM (oder eine GPU). Ohne lokale KI lässt sich OpenEmployed genauso gut regelbasiert nutzen.</li>
+      </ul>
+
+      <h2 id="lokal">In 5 Minuten lokal ausprobieren (ohne E-Mail-Risiko)</h2>
+      <p>Im lokalen Testprofil startet OpenEmployed inklusive lokalem Reverse-Proxy (Caddy), Entwickler-Anmeldung und dem Testpostfach <b>Mailpit</b>. Keine einzige E-Mail verlässt deinen Rechner.</p>
+      <div class="code">
+        <div class="code-head"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><code><span class="c"># 1. Repository klonen</span>
+git clone https://github.com/schlummer13/openemployed.git
+cd openemployed
+
+<span class="c"># 2. Lokalen Stack installieren &amp; starten (erzeugt .env, baut Images, migriert DB)</span>
+make install-lokal
+
+<span class="c"># 3. Optional: realistische Demodaten einspielen (idempotent, mehrfach ausführbar)</span>
+make demo</code></pre>
+      </div>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Dienst</th><th>Lokale Adresse</th><th>Zweck</th></tr></thead>
+          <tbody>
+            <tr><td><b>OpenEmployed App</b></td><td><code>http://localhost</code></td><td>Hauptanwendung – im lokalen Modus per „Als Entwickler anmelden“ nutzbar</td></tr>
+            <tr><td><b>Mailpit (Testpostfach)</b></td><td><code>http://localhost:8025</code></td><td>Fängt alle versendeten Rechnungen, Angebote, Mahnungen und Portal-Codes lokal ab</td></tr>
+            <tr><td><b>Kunden- &amp; Mitarbeiter-Portal</b></td><td><code>http://localhost/portal</code></td><td>Login per E-Mail + Einmalcode (Code erscheint direkt in Mailpit)</td></tr>
+            <tr><td><b>Documenso (Signaturen)</b></td><td><code>http://sign.localhost</code></td><td>Selbst gehostete Vertrags-Signatur, automatisch vorverbunden</td></tr>
+            <tr><td><b>API-Dokumentation</b></td><td><code>http://localhost/api/docs</code></td><td>Interaktive OpenAPI/Swagger-Oberfläche (nur lokal aktiv, in Produktion abgeschaltet)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="server">Produktiv-Installation auf deinem Server</h2>
+      <p>Für den produktiven Einsatz auf einem eigenen Linux-VPS (z. B. Hetzner, netcup, IONOS) nutzt du <code>make install</code>. Alle Container-Ports lauschen dabei ausschließlich auf <code>127.0.0.1</code>; die TLS-Verschlüsselung übernimmt ein vorgeschalteter Reverse-Proxy (fertige nginx-Vorlage unter <code>infra/nginx/openemployed.conf</code>).</p>
+      <div class="code">
+        <div class="code-head"><i></i><i></i><i></i><span>Server-Terminal</span></div>
+<pre><code>git clone https://github.com/schlummer13/openemployed.git
+cd openemployed
+make install</code></pre>
+      </div>
+      <div class="callout warn">
+        <strong>Sicherheitsschutz im Produktivbetrieb</strong>
+        <p>Bei <code>APP_ENV=production</code> sperrt OpenEmployed den Entwickler-Login und den lokalen Test-Mailer technisch – die Anwendung startet bewusst nicht mit unsicheren Test-Flags.</p>
+      </div>
+
+      <h2 id="assistent">Der 6-Schritte-Einrichtungsassistent</h2>
+      <p>Nach dem ersten Login öffnest du unter <b>System → Einrichtung</b> (<code>/einrichtung</code>) den geführten Assistenten. Alle Angaben lassen sich später jederzeit in der App unter <b>Einstellungen</b> ändern – ganz ohne <code>.env</code>-Bearbeitung (Geheimnisse liegen verschlüsselt in der Datenbank).</p>
+      <ol class="steps">
+        <li><strong>Firma &amp; Rechtsform</strong> Firmenname, Rechtsform, Anschrift, Inhaber/Geschäftsführer, Steuernummer, USt-IdNr., optional Handelsregister (nur bei UG/GmbH Pflicht), Bankverbindung (IBAN/BIC) und Logo hinterlegen.</li>
+        <li><strong>Steuern &amp; Gewinnermittlung</strong> Bundesland des Finanzamts, Kleinunternehmer-Status (§ 19 UStG), EÜR oder Bilanz, Soll- oder Ist-Versteuerung (§ 20 UStG), UStVA-Rhythmus (monatlich/quartalsweise) sowie Gewerbesteuer-Hebesatz der Gemeinde festlegen.</li>
+        <li><strong>E-Mail-Postfach</strong> Anbieter wählen (Microsoft 365 OAuth, Google Workspace, IONOS, STRATO, netcup, Hetzner, mailbox.org, Posteo, GMX, WEB.DE, Fastmail, Zoho oder eigener SMTP/IMAP-Server) und direkt eine Testmail senden.</li>
+        <li><strong>Anmeldung &amp; Team</strong> Passwort-Login, Google, Microsoft Entra ID oder beliebigen OIDC-Provider aktivieren, optionale 2FA-Pflicht einschalten und Kolleginnen oder die Steuerkanzlei einladen.</li>
+        <li><strong>Bank &amp; Bestandsdaten</strong> Erste Bankverbindung einrichten (Open Banking/PSD2, Wise, FinTS oder CSV/CAMT), optional Alt-Daten importieren und bei Bedarf SEPA-Gläubiger-ID hinterlegen.</li>
+        <li><strong>Checkliste auf der Übersicht</strong> Das Dashboard zeigt dir fortlaufend, welche Schritte für den ersten produktiven Monat noch offen sind.</li>
+      </ol>
+
+      <h2 id="rechtsformen">Alle 5 Rechtsformen im Detail</h2>
+      <p>OpenEmployed passt Pflichtangaben, Dokument-Vorlagen, Buchungskonten, Steuerkalender und Ertragsteuerschätzungen automatisch an deine Rechtsform an. Unter <b>Einstellungen → Firma</b> werden Firmenprofile mit einem <code>Gültig ab</code>-Datum versioniert – ein Rechtsform- oder Statuswechsel ab einem neuen Geschäftsjahr zerstört also niemals historische Jahre.</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Rechtsform</th><th>Gewinnermittlung</th><th>Rechnungs-Pflichtangaben</th><th>Ertragsteuer-Schätzung</th></tr></thead>
+          <tbody>
+            <tr><td><b>Einzelunternehmen</b></td><td>EÜR (Standard) oder Bilanz</td><td>Inhaber-Name, Anschrift, Steuernummer/USt-IdNr. (kein HRB nötig)</td><td>ESt nach § 32a EStG + GewSt ab 24.500 € Freibetrag inkl. Anrechnung nach § 35 EStG</td></tr>
+            <tr><td><b>Freiberufler (§ 18 EStG)</b></td><td>EÜR (Standard) oder Bilanz</td><td>Inhaber-Name, Anschrift, Steuernummer/USt-IdNr. (kein HRB nötig)</td><td>ESt nach § 32a EStG + Soli – <b>vollständig gewerbesteuerbefreit</b></td></tr>
+            <tr><td><b>GbR</b></td><td>EÜR (Standard) oder Bilanz</td><td>Gesellschafter-Namen, Anschrift, Steuernummer/USt-IdNr.</td><td>GewSt auf Ebene der GbR (24.500 € Freibetrag) + ESt-Orientierung für Gesellschafter</td></tr>
+            <tr><td><b>UG (haftungsbeschränkt)</b></td><td>Bilanz (Pflicht)</td><td>Geschäftsführer, Registergericht &amp; HRB-Nummer zwingend</td><td>KSt (15 %), Soli (5,5 %), GewSt (ohne Freibetrag) + 25 % gesetzliche UG-Rücklage</td></tr>
+            <tr><td><b>GmbH</b></td><td>Bilanz (Pflicht)</td><td>Geschäftsführer, Registergericht &amp; HRB-Nummer zwingend</td><td>KSt (15 %), Soli (5,5 %), GewSt (ohne Freibetrag)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="kleinunternehmer">Kleinunternehmerregelung (§ 19 UStG) – greift überall</h2>
+      <p>Wenn du unter <b>Einstellungen → Firma</b> den Schalter <b>Kleinunternehmerregelung (§ 19 UStG)</b> aktivierst, greift die Regelung konsistent in jedem einzelnen Modul:</p>
+      <ul>
+        <li><b>Angebote, Termine &amp; Rechnungen:</b> Alle Positionen erhalten automatisch 0 % USt (<code>OUT_KLEINUNTERNEHMER</code>) und den gesetzlichen Pflichthinweis <em>„Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“</em> auf PDF und E-Rechnung.</li>
+        <li><b>E-Rechnung (EN 16931):</b> XRechnung 3.0 und ZUGFeRD nutzen die korrekte Steuerkategorie <code>E</code> und bestehen die offizielle XSD- und Schematron-Prüfung auch ohne USt-IdNr. und ohne Handelsregisternummer.</li>
+        <li><b>Buchhaltung:</b> Umsätze laufen automatisch auf das Erlöskonto <code>4185</code> (SKR04) bzw. <code>8195</code> (SKR03).</li>
+        <li><b>Eingangsbelege:</b> Keine Vorsteuerabzugsberechtigung – der volle Bruttobetrag wird als Betriebsausgabe gebucht (bei Bewirtung 70 % vom Brutto). Bei EU-/Drittland-Leistungen nach <b>§ 13b UStG (Reverse Charge)</b> erkennt OpenEmployed automatisch, dass du als Kleinunternehmer die 19 % USt dennoch schuldest, sie aber nicht als Vorsteuer abziehen darfst (Buchung auf nicht abziehbare Vorsteuer gegen §-13b-USt).</li>
+        <li><b>Umsatzgrenzen-Monitor (Rechtsstand ab 2025 / JStG 2024):</b> Unter <b>Steuern</b> zeigt dir ein Fortschrittsbalken live deinen Vorjahresumsatz (Grenze <b>25.000 €</b>) und deinen laufenden Jahresumsatz (harte Grenze <b>100.000 €</b>) – mit Frühwarnung ab 80 %.</li>
+      </ul>
+
+      <h2 id="euer-ist">EÜR (§ 4 Abs. 3 EStG) &amp; Ist-Versteuerung (§ 20 UStG)</h2>
+      <p>Gerade für Einzelunternehmen, Freiberufler und GbRs sind zwei Einstellungen entscheidend:</p>
+      <ul>
+        <li><b>EÜR (Zufluss-/Abflussprinzip):</b> Einnahmen und Ausgaben zählen steuerlich erst in dem Jahr, in dem das Geld tatsächlich auf dem Konto ein- oder ausgeht. OpenEmployed berechnet die EÜR-Übersicht und die Ertragsteuer-Rücklage direkt auf Zahlungsbasis – während die interne doppelte Buchführung im Hintergrund für maximale Prüfsicherheit und DATEV-Kompatibilität weiterläuft.</li>
+        <li><b>Ist-Versteuerung (§ 20 UStG):</b> Ist die Ist-Versteuerung aktiv, meldet die UStVA deine Umsatzsteuer erst nach Zahlungseingang statt bei Rechnungsstellung – inklusive exakter anteiliger Aufteilung bei Teilzahlungen.</li>
+      </ul>
+
+      <h2 id="oberflaeche">Orientierung &amp; Ausprobieren mit Demodaten</h2>
+      <p>Nach <code>make demo</code> stehen dir sofort Beispiel-Kunden, Produkte, Verträge, Rechnungen, Belege, Projekte und Mitarbeiter zur Verfügung. Praktische Tipps für die ersten 5 Minuten:</p>
+      <ul>
+        <li>Drücke jederzeit <kbd>⌘K</kbd> (Mac) bzw. <kbd>Strg+K</kbd> (Windows/Linux), um blitzschnell zu Kunden, Rechnungen, Terminkalender oder Aktionen zu springen.</li>
+        <li>Die <b>Übersicht</b> zeigt dir dein <em>wirklich frei verfügbares Kapital</em>: Kontostand abzüglich offener Umsatzsteuer, Ertragsteuer-Rücklagen, offener Verbindlichkeiten und der nächsten 30 Tage Fixkosten/Gehälter.</li>
+        <li>Wenn du nach dem Testen komplett frisch starten willst, lösche die lokale Demo-Datenbank mit <code>docker compose --profile lokal down -v &amp;&amp; make install-lokal</code>.</li>
+      </ul>
+
+      <nav class="doc-pager" aria-label="Kapitel-Navigation">
+        <a href="/handbuch"><span>← Zurück</span><b>Handbuch-Übersicht</b></a>
+        <a class="next" href="/tutorial-kalender-rechnungen"><span>Weiter zu Kapitel 02 →</span><b>Terminkalender, Vertrieb &amp; Rechnungen</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="bilder/logo.svg" alt="" width="24" height="24"><span><b>Open</b><em>Employed</em></span></div>
+    <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
+      ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
+    <nav aria-label="Fußzeile">
+      <a href="/">Startseite</a>
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/impressum/">Impressum</a>
+      <a href="https://github.com/schlummer13/openemployed">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

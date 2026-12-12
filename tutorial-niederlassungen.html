@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 03: Mehrere Niederlassungen &amp; Standort-Controlling – OpenEmployed Handbuch</title>
+  <meta name="description" content="Anleitung für mehrere Niederlassungen unter einer Firma in OpenEmployed: Standorte anlegen, Kostenstellen, Standort-Controlling, Standort-BWA inkl. Lohnbuchung und Journal-Filter.">
+  <link rel="canonical" href="https://openemployed.de/tutorial-niederlassungen">
+  <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d6662">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="OpenEmployed Startseite">
+      <img src="bilder/logo.svg" alt="" width="36" height="36">
+      <span><b>Open</b><em>Employed</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/#funktionen">Funktionen</a>
+      <a href="/handbuch" aria-current="page">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="/#start">Installation</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="/handbuch">← Handbuch</a>
+      <a href="/tutorial-erste-schritte">1. Start</a>
+      <a href="/tutorial-kalender-rechnungen">2. Kalender</a>
+      <a href="/tutorial-niederlassungen">3. Standorte</a>
+      <a href="/tutorial-buchhaltung-banking">4. Banking</a>
+      <a href="/tutorial-lohn-personal">5. Lohn</a>
+      <a href="/tutorial-steuern-gobd">6. Steuern</a>
+      <a href="/tutorial-automatisierung-betrieb">7. Betrieb</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="/">Startseite</a> <span>/</span> <a href="/handbuch">Handbuch</a> <span>/</span> <span aria-current="page">Kapitel 03</span>
+      </nav>
+      <h1>03 · Mehrere Niederlassungen &amp; Standort-Controlling</h1>
+      <p class="lead">Wie du mehrere Filialen, Studios, Praxen oder Geschäftsbereiche unter einer einzigen Firma abbildest und jede Niederlassung sauber bis zur eigenen BWA auswertest.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" aria-label="Handbuch-Navigation">
+      <h2>Kapitel</h2>
+      <ul>
+        <li><a href="/handbuch">Übersicht &amp; Glossar</a></li>
+        <li><a href="/tutorial-erste-schritte">01 · Start &amp; Rechtsformen</a></li>
+        <li><a href="/tutorial-kalender-rechnungen">02 · Kalender, Vertrieb &amp; Rechnungen</a></li>
+        <li><a href="/tutorial-niederlassungen" aria-current="page">03 · Niederlassungen &amp; BWA</a></li>
+        <li><a href="/tutorial-buchhaltung-banking">04 · Buchhaltung, Banking &amp; DATEV</a></li>
+        <li><a href="/tutorial-lohn-personal">05 · Lohn, SV-Werte &amp; Personal</a></li>
+        <li><a href="/tutorial-steuern-gobd">06 · Steuern, ELSTER &amp; GoBD</a></li>
+        <li><a href="/tutorial-automatisierung-betrieb">07 · Workflows, API &amp; Betrieb</a></li>
+      </ul>
+      <div class="doc-toc">
+        <h2>Auf dieser Seite</h2>
+        <ul>
+          <li><a href="#abgrenzung">Niederlassung vs. zweite Firma</a></li>
+          <li><a href="#anlegen">Niederlassung anlegen</a></li>
+          <li><a href="#zuordnung">Wo Standorte zugeordnet werden</a></li>
+          <li><a href="#controlling">Standort-Controlling &amp; Detailreport</a></li>
+          <li><a href="#standort-bwa">Standort-BWA &amp; Lohnaufteilung</a></li>
+          <li><a href="#journal">Journal &amp; SuSa pro Standort</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-content">
+      <h2 id="abgrenzung">Niederlassung vs. eigene Firma (Mandant)</h2>
+      <p>In OpenEmployed gibt es zwei Ebenen für mehrere Einheiten – wähle die richtige je nach rechtlicher Struktur:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Kriterium</th><th>Niederlassungen (<code>/niederlassungen</code>)</th><th>Mehrere Firmen (Mandanten)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Rechtsform &amp; Steuernummer</b></td><td>Eine gemeinsame Firma, eine Steuernummer, eine UStVA &amp; ein Jahresabschluss</td><td>Rechtlich getrennte Gesellschaften (z. B. Holding + operative GmbH)</td></tr>
+            <tr><td><b>Nummernkreise &amp; Kunden</b></td><td>Gemeinsamer Kundenstamm, gemeinsame Rechnungsnummern</td><td>Vollständig getrennte Kunden, Nummernkreise und Buchhaltungen</td></tr>
+            <tr><td><b>Typischer Einsatz</b></td><td>Mehrere Filialen (z. B. Düsseldorf &amp; Köln), Studios, Praxen, Abteilungen oder Profit-Center</td><td>Zwei eigenständige Unternehmen unter einem Server-Dach</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="anlegen">Schritt für Schritt: Niederlassungen anlegen</h2>
+      <ol class="steps">
+        <li><strong>Bereich öffnen</strong> Navigiere über die Seitenleiste (oder <kbd>⌘K</kbd>) zu <b>Niederlassungen</b> (<code>/niederlassungen</code>) und wechsle auf den Tab <b>Verwaltung</b>.</li>
+        <li><strong>Standort erfassen</strong> Klicke auf <b>+ Neue Niederlassung</b>. Vergib ein kurzes Kürzel (z. B. <code>DUS</code>, <code>CGN</code>, <code>BER</code>), den Namen, eine Kennfarbe für Charts &amp; Kalender sowie optional Anschrift, Standortleiter, E-Mail, Telefon und <b>Kostenstelle</b> (für den DATEV-Export).</li>
+        <li><strong>Hauptsitz markieren</strong> Eine Niederlassung kannst du als Hauptsitz kennzeichnen. Nicht mehr genutzte Standorte werden archiviert statt gelöscht, damit historische Auswertungen lückenlos erhalten bleiben.</li>
+      </ol>
+
+      <h2 id="zuordnung">Durchgängige Zuordnung im gesamten System</h2>
+      <p>Sobald mindestens eine Niederlassung existiert, erscheint das Standort-Auswahlfeld automatisch in allen relevanten Masken:</p>
+      <ul>
+        <li><b>Rechnungen &amp; Angebote:</b> Umsätze und offene Forderungen werden dem Standort gutgeschrieben.</li>
+        <li><b>Eingangsbelege:</b> Miete, Strom, Material und Dienstleister lassen sich direkt der Filiale zuordnen.</li>
+        <li><b>Mitarbeiter:</b> Jeder Mitarbeiter kann einer Stamm-Niederlassung zugeordnet werden – dadurch fließen seine Arbeitgeberkosten (Brutto + AG-SV + Umlagen) automatisch in den richtigen Standort ein.</li>
+        <li><b>Verträge &amp; Projekte:</b> Wiederkehrender Monatsumsatz (MRR) und aktive Projekte werden standortgenau gezählt.</li>
+        <li><b>Terminkalender:</b> Termine lassen sich nach Filiale filtern; bei der 1-Klick-Rechnung wird die Niederlassung des Termins automatisch in die Rechnung übernommen.</li>
+      </ul>
+
+      <h2 id="controlling">Standort-Controlling &amp; Einzelreport</h2>
+      <p>Unter <b>Niederlassungen → Auswertung</b> vergleichst du alle Standorte in einem frei wählbaren Zeitraum (<em>Dieses Jahr, Aktueller Monat, Quartal, Vorjahr</em> oder benutzerdefiniert):</p>
+      <ul>
+        <li><b>Kennzahlen pro Standort:</b> Netto-Umsatz, Umsatzanteil (%), Betriebsausgaben, Personalkosten, Betriebsergebnis (Gewinn), Marge (%), MRR aus aktiven Verträgen, offene Forderungen sowie Anzahl Mitarbeiter &amp; Projekte.</li>
+        <li><b>Monatlicher Trendvergleich:</b> Zeigt dir die Umsatz- und Kostenentwicklung aller Niederlassungen über die Monate.</li>
+        <li><b>Detailreport pro Standort:</b> Ein Klick auf eine Niederlassung öffnet den gezielten Standortbericht mit den <b>Top-10-Kunden</b>, <b>Ausgaben nach Kategorie</b>, zugeordneten <b>Mitarbeitern</b> und aktiven <b>Verträgen</b> dieser Filiale. Nicht zugeordnete Buchungen erscheinen transparent unter <em>„Zentrale / Ohne Zuordnung“</em>, sodass die Summe immer exakt mit der Gesamtfirma übereinstimmt.</li>
+      </ul>
+
+      <h2 id="standort-bwa">Standort-BWA &amp; automatische Lohnaufteilung</h2>
+      <p>Unter <b>Auswertungen → BWA</b> kannst du oben über das Dropdown entweder die <b>Gesamtfirma</b> oder jede einzelne <b>Niederlassung</b> auswählen:</p>
+      <div class="callout tip">
+        <strong>Exakte Personalkosten in der Standort-BWA</strong>
+        <p>Bei der Freigabe eines Lohnlaufs gruppiert OpenEmployed die Entgeltabrechnungen automatisch nach der Niederlassung der jeweiligen Mitarbeiter und erzeugt je Standort einen eigenen, ausgeglichenen Buchungssatz im Journal. Dadurch stimmen nicht nur die Umsätze und Belege, sondern auch die Personalkosten in der Standort-BWA auf den Cent genau.</p>
+      </div>
+
+      <h2 id="journal">Buchungsjournal &amp; Summen- und Saldenliste filtern</h2>
+      <p>Auch in der <b>Buchhaltung → Journal &amp; Konten</b> steht dir ein Niederlassungs-Filter zur Verfügung. Mit einem Klick siehst du die komplette <b>Summen- und Saldenliste (SuSa)</b> und alle einzelnen Buchungssätze gezielt für eine einzelne Filiale – perfekt für Monatsgespräche mit Standortleitern oder dem Steuerberater.</p>
+
+      <nav class="doc-pager" aria-label="Kapitel-Navigation">
+        <a href="/tutorial-kalender-rechnungen"><span>← Zurück zu Kapitel 02</span><b>Terminkalender, Vertrieb &amp; Rechnungen</b></a>
+        <a class="next" href="/tutorial-buchhaltung-banking"><span>Weiter zu Kapitel 04 →</span><b>Buchhaltung, Banking &amp; DATEV</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="bilder/logo.svg" alt="" width="24" height="24"><span><b>Open</b><em>Employed</em></span></div>
+    <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
+      ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
+    <nav aria-label="Fußzeile">
+      <a href="/">Startseite</a>
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/impressum/">Impressum</a>
+      <a href="https://github.com/schlummer13/openemployed">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

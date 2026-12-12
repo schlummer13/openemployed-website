@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 04: Buchhaltung, Open Banking (N26, Wise, FinTS), Belege &amp; DATEV – OpenEmployed Handbuch</title>
+  <meta name="description" content="Tutorial zu Buchhaltung (SKR03/SKR04), KI-Belegerkennung (Ollama), Open Banking / PSD2 (Enable Banking &amp; GoCardless für N26, Revolut, Qonto, ING, DKB), Wise API, FinTS/TAN, SEPA, Anlagen/AfA &amp; DATEV-Export.">
+  <link rel="canonical" href="https://openemployed.de/tutorial-buchhaltung-banking">
+  <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d6662">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="OpenEmployed Startseite">
+      <img src="bilder/logo.svg" alt="" width="36" height="36">
+      <span><b>Open</b><em>Employed</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/#funktionen">Funktionen</a>
+      <a href="/handbuch" aria-current="page">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="/#start">Installation</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="/handbuch">← Handbuch</a>
+      <a href="/tutorial-erste-schritte">1. Start</a>
+      <a href="/tutorial-kalender-rechnungen">2. Kalender</a>
+      <a href="/tutorial-niederlassungen">3. Standorte</a>
+      <a href="/tutorial-buchhaltung-banking">4. Banking</a>
+      <a href="/tutorial-lohn-personal">5. Lohn</a>
+      <a href="/tutorial-steuern-gobd">6. Steuern</a>
+      <a href="/tutorial-automatisierung-betrieb">7. Betrieb</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="/">Startseite</a> <span>/</span> <a href="/handbuch">Handbuch</a> <span>/</span> <span aria-current="page">Kapitel 04</span>
+      </nav>
+      <h1>04 · Buchhaltung, Belege, Open Banking &amp; DATEV</h1>
+      <p class="lead">Doppelte Buchführung nach SKR03/SKR04, lokale KI-Belegerkennung mit Ollama, moderne Bankanbindung für Neobanken (N26, Revolut, Wise, Qonto) &amp; klassische Banken (FinTS), SEPA, Anlagen und DATEV-Übergabe.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" aria-label="Handbuch-Navigation">
+      <h2>Kapitel</h2>
+      <ul>
+        <li><a href="/handbuch">Übersicht &amp; Glossar</a></li>
+        <li><a href="/tutorial-erste-schritte">01 · Start &amp; Rechtsformen</a></li>
+        <li><a href="/tutorial-kalender-rechnungen">02 · Kalender, Vertrieb &amp; Rechnungen</a></li>
+        <li><a href="/tutorial-niederlassungen">03 · Niederlassungen &amp; BWA</a></li>
+        <li><a href="/tutorial-buchhaltung-banking" aria-current="page">04 · Buchhaltung, Banking &amp; DATEV</a></li>
+        <li><a href="/tutorial-lohn-personal">05 · Lohn, SV-Werte &amp; Personal</a></li>
+        <li><a href="/tutorial-steuern-gobd">06 · Steuern, ELSTER &amp; GoBD</a></li>
+        <li><a href="/tutorial-automatisierung-betrieb">07 · Workflows, API &amp; Betrieb</a></li>
+      </ul>
+      <div class="doc-toc">
+        <h2>Auf dieser Seite</h2>
+        <ul>
+          <li><a href="#belege">Belegpostfach &amp; lokale KI</a></li>
+          <li><a href="#kontierung">SKR03/SKR04 &amp; Bewirtung</a></li>
+          <li><a href="#open-banking">Open Banking (N26, Revolut, Qonto)</a></li>
+          <li><a href="#wise-fints">Wise API, FinTS &amp; CSV/CAMT</a></li>
+          <li><a href="#abgleich">Automatischer Zahlungsabgleich</a></li>
+          <li><a href="#sepa">SEPA-Zahlungsverkehr</a></li>
+          <li><a href="#anlagen">Anlagen &amp; Abschreibungen (AfA)</a></li>
+          <li><a href="#datev">DATEV-Export &amp; Abschlüsse</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-content">
+      <h2 id="belege">Belege erfassen: IMAP-Postfach, Handy &amp; lokale KI</h2>
+      <p>Eingangsrechnungen kommen auf drei Wegen in OpenEmployed – und werden nie heimlich ohne deine Prüfung gebucht:</p>
+      <ul>
+        <li><b>Belegpostfach (IMAP):</b> Richte z. B. <code>belege@deinefirma.de</code> ein. Alle 15 Minuten holt OpenEmployed PDF-, Bild- und XML-Anhänge ab. E-Rechnungen (ZUGFeRD/XRechnung) werden sofort zu 100 % exakt ausgelesen; normale PDFs und Scans analysiert die lokale KI (Ollama mit <code>qwen2.5vl</code>) direkt auf deinem Server.</li>
+        <li><b>Handy-Erfassung (<code>/erfassen</code>):</b> Beleg unterwegs abfotografieren (z. B. Tankquittung oder Bewirtungsbeleg) – direkt in der mobilen Ansicht hochladen und erkennen lassen.</li>
+        <li><b>Lieferanten-Regeln:</b> Beim ersten Beleg eines neuen Lieferanten (z. B. Adobe oder Hetzner) wählst du einmalig Aufwandskonto und Steuerfall und aktivierst <em>„Für diesen Lieferanten merken“</em>. Alle künftigen Rechnungen dieses Lieferanten landen sofort als fertiger Entwurf unter <em>„Bereit zum Buchen“</em>.</li>
+      </ul>
+
+      <h2 id="kontierung">Doppelte Buchführung (SKR03/SKR04), Bewirtung &amp; § 13b</h2>
+      <p>Jeder gebuchte Beleg, jede ausgestellte Rechnung, jeder Zahlungseingang und jeder Lohnlauf erzeugt automatisch einen geprüften Buchungssatz (Soll = Haben), der im Rust-Ledger festgeschrieben wird.</p>
+      <ul>
+        <li><b>Kontenrahmen:</b> Wähle einmalig vor der ersten Buchung <b>SKR04</b> (Standard, Abschlussgliederung) oder <b>SKR03</b> (Prozessgliederung).</li>
+        <li><b>Bewirtungsbelege (70/30):</b> Wählst du die Kategorie <em>Bewirtung</em>, splittet OpenEmployed automatisch 70 % abzugsfähig (<code>6640</code>/<code>4650</code>) und 30 % nicht abzugsfähig (<code>6644</code>/<code>4654</code>) – bei Regelbesteuerung inklusive 100 % Vorsteuer, bei Kleinunternehmern ohne Vorsteuerabzug.</li>
+        <li><b>Reverse Charge (§ 13b UStG):</b> Bei EU- oder Drittland-Dienstleistern (z. B. Cloud-Hoster in Irland/USA) bucht das System automatisch Vorsteuer und Umsatzsteuer § 13b gegeneinander – bzw. bei Kleinunternehmern die geschuldete 19-%-USt auf nicht abziehbare Vorsteuer.</li>
+        <li><b>KI-Kontierung auf Klick:</b> Für Sonderbelege kann die KI (lokal via Ollama oder optional Claude) Aufwandskonten inkl. Aufteilung vorschlagen und begründen; die Steuer- und Gegenbuchungen ergänzt die Regel-Engine immer deterministisch und centgenau.</li>
+      </ul>
+
+      <h2 id="open-banking">Open Banking / PSD2: N26, Revolut, Qonto, ING &amp; DKB anbinden</h2>
+      <p>Viele moderne Geschäftskonten und Neobanken (wie <b>N26</b>, <b>Revolut</b>, <b>Qonto</b>, <b>Vivid</b> oder <b>Bunq</b>) bieten kein klassisches FinTS/HBCI mehr an. Deshalb unterstützt OpenEmployed neben FinTS das europäische <b>PSD2 Open Banking</b> über zwei führende Schnittstellen:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Anbieter</th><th>Ideal für</th><th>Konfiguration</th></tr></thead>
+          <tbody>
+            <tr><td><b>Enable Banking (PSD2)</b></td><td>N26, Revolut, Qonto, ING, DKB, Commerzbank, Sparkassen &amp; über 2.500 EU-Banken</td><td>App-ID &amp; privater RSA-Schlüssel unter <em>System &amp; Integrationen → Open Banking</em></td></tr>
+            <tr><td><b>GoCardless Bank Account Data</b></td><td>Über 2.300 europäische Banken inkl. Neobanken (ehem. Nordigen)</td><td>Secret ID &amp; Secret Key unter <em>System &amp; Integrationen → Open Banking</em></td></tr>
+            <tr><td><b>Wise Business API</b></td><td>Wise EUR- und Fremdwährungskonten</td><td>Read-Only API-Token direkt im Banking-Tab hinterlegen</td></tr>
+            <tr><td><b>FinTS / HBCI</b></td><td>Sparkassen, Volksbanken, GLS, Skatbank, klassische Hausbanken</td><td>BLZ, FinTS-URL &amp; Anmeldename; PIN wird nie gespeichert, TAN-Dialog läuft sicher über die Datenbank</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="steps">
+        <li><strong>PSD2-Anbieter einmalig hinterlegen</strong> Öffne <b>Einstellungen → System &amp; Integrationen</b> und trage deine Zugangsdaten für <b>Enable Banking</b> oder <b>GoCardless</b> ein (werden verschlüsselt in der Datenbank gespeichert).</li>
+        <li><strong>Bank suchen &amp; verbinden</strong> Wechsle zu <b>Buchhaltung → Bank &amp; Zahlungsabgleich</b>, klicke auf <b>Bank per Open Banking verbinden</b>, suche z. B. <em>„N26“</em> und wähle Geschäfts- oder Privatkonto.</li>
+        <li><strong>In der Banking-App freigeben</strong> Du wirst sicher per OAuth zur Bank geleitet und bestätigst den Lesezugriff (gilt nach PSD2-Regel für 90 Tage; OpenEmployed warnt rechtzeitig 14 Tage vor Ablauf).</li>
+        <li><strong>Automatischer Umsatzabruf</strong> Der Hintergrundjob holt alle Umsätze und Kontostände automatisch ab – ganz ohne offene Datenbank-Transaktion während externer API-Abrufe.</li>
+      </ol>
+
+      <h2 id="wise-fints">Wise API, FinTS/HBCI &amp; Datei-Import (CAMT, MT940, N26-CSV)</h2>
+      <ul>
+        <li><b>Wise Business:</b> Erstelle im Wise-Dashboard ein Read-Only-Token, wähle unter <em>Bank → Wise verbinden</em> deine Währung (z. B. EUR oder USD) und rufe Auszüge direkt ab.</li>
+        <li><b>FinTS / HBCI:</b> Unterstützt klassische Banken inklusive decoupled App-Freigabe (pushTAN/photoTAN/chipTAN).</li>
+        <li><b>Datei-Import:</b> Ohne Online-Anbindung lädst du jederzeit <b>CAMT.053</b> (XML), <b>MT940</b> oder <b>CSV-Kontoauszüge</b> (inkl. automatischer Erkennung des <b>N26-CSV-Formats</b>) hoch. Dubletten werden automatisch anhand des Transaktions-Fingerabdrucks herausgefiltert.</li>
+      </ul>
+
+      <h2 id="abgleich">Automatischer Zahlungsabgleich</h2>
+      <p>Nach jedem Bankabruf oder Import gleicht OpenEmployed die Umsätze automatisch ab:</p>
+      <ul>
+        <li><b>Eingänge:</b> Stehen Rechnungsnummer im Verwendungszweck und stimmt der Betrag exakt, wird die Zahlung direkt zugeordnet und im Journal gebucht.</li>
+        <li><b>Ausgänge:</b> Passt ein gebuchter, unbezahlter Eingangsbeleg eindeutig nach Betrag und Lieferant/Rechnungsnummer, wird der Beleg automatisch als bezahlt markiert.</li>
+        <li><b>Unklare Fälle:</b> Bei Teilzahlungen oder fehlender Nummer schlägt OpenEmployed passende Rechnungen/Belege als 1-Klick-Buttons vor.</li>
+      </ul>
+
+      <h2 id="sepa">SEPA-Zahlungsverkehr (Überweisungen &amp; Lastschriften)</h2>
+      <p>Unter <b>Zahlungsverkehr</b> (<code>/zahlungsverkehr</code>) erzeugst du normkonforme SEPA-XML-Dateien:</p>
+      <ul>
+        <li><b>SEPA-Überweisungen (<code>pain.001</code>):</b> Offene Eingangsrechnungen oder Nettolöhne aus dem Lohnlauf markieren, Ausführungsdatum wählen, XML herunterladen und im Online-Banking freigeben.</li>
+        <li><b>SEPA-Lastschriften (<code>pain.008</code>):</b> Mandate je Kunde verwalten (Erst-/Folgelastschrift, Vorabankündigung) und fällige Rechnungen gesammelt einziehen.</li>
+      </ul>
+
+      <h2 id="anlagen">Anlagenverzeichnis &amp; Abschreibungen (AfA)</h2>
+      <p>Unter <b>Anlagen</b> (<code>/anlagen</code>) pflegst du Wirtschaftsgüter (Laptop, Server, Maschinen, Mobiliar) mit Anschaffungsdatum, Nutzungsdauer nach AfA-Tabelle, GWG-Sofortabschreibung oder Sammelposten. Die jährlichen Abschreibungsbuchungen erzeugt OpenEmployed automatisch zum 31.12. in der Abschlussperiode <code>JJJJ-13</code>.</p>
+
+      <h2 id="datev">DATEV-Export, Monats- &amp; Jahresabschluss</h2>
+      <ul>
+        <li><b>DATEV-Export (EXTF):</b> Unter <b>Buchhaltung → DATEV-Export</b> erzeugst du ein komplettes ZIP für die Steuerkanzlei: Buchungsstapel (Kategorie 21), Debitoren/Kreditoren (Kategorie 16), alle Belegbilder und E-Rechnungs-XMLs sowie ein SHA-256-Übergabeprotokoll. Unterstützt SKR03/SKR04, EU-Reverse-Charge, Drittland und Kleinunternehmer (§ 19 &amp; § 13b UStG). Nach einem finalen Export erscheinen spätere Änderungen sauber als Korrekturstapel.</li>
+        <li><b>Monatsabschluss-Assistent (<code>/monatsabschluss</code>):</b> Führt dich Punkt für Punkt durch offene Belege, unzugeordnete Bankumsätze, Lohnlauf und UStVA-Festschreibung.</li>
+        <li><b>Jahresabschluss-Paket (<code>/abschluss</code>):</b> Bündelt Abschlussbuchungen, Eröffnungsbilanz/Saldenvorträge, Anlagen-AfA, Rückstellungen und den kompletten Prüf-Export für die Kanzlei.</li>
+      </ul>
+
+      <nav class="doc-pager" aria-label="Kapitel-Navigation">
+        <a href="/tutorial-niederlassungen"><span>← Zurück zu Kapitel 03</span><b>Niederlassungen &amp; Standort-BWA</b></a>
+        <a class="next" href="/tutorial-lohn-personal"><span>Weiter zu Kapitel 05 →</span><b>Lohn, SV-Werte &amp; Personal</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="bilder/logo.svg" alt="" width="24" height="24"><span><b>Open</b><em>Employed</em></span></div>
+    <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
+      ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
+    <nav aria-label="Fußzeile">
+      <a href="/">Startseite</a>
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/impressum/">Impressum</a>
+      <a href="https://github.com/schlummer13/openemployed">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

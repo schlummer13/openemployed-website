@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 06: Steuern, ELSTER, Rust-Ledger &amp; GoBD-Archiv – OpenEmployed Handbuch</title>
+  <meta name="description" content="Tutorial zu UStVA (Soll- und Ist-Versteuerung § 20 UStG), Kleinunternehmer-UStVA, ELSTER/ERiC, Ertragsteuer-Rücklagen je Rechtsform, EÜR, Rust-Ledger Hash-Kette, revisionssicherem Archiv, S3 Object Lock und GoBD-Export Z3.">
+  <link rel="canonical" href="https://openemployed.de/tutorial-steuern-gobd">
+  <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d6662">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="OpenEmployed Startseite">
+      <img src="bilder/logo.svg" alt="" width="36" height="36">
+      <span><b>Open</b><em>Employed</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/#funktionen">Funktionen</a>
+      <a href="/handbuch" aria-current="page">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="/#start">Installation</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="/handbuch">← Handbuch</a>
+      <a href="/tutorial-erste-schritte">1. Start</a>
+      <a href="/tutorial-kalender-rechnungen">2. Kalender</a>
+      <a href="/tutorial-niederlassungen">3. Standorte</a>
+      <a href="/tutorial-buchhaltung-banking">4. Banking</a>
+      <a href="/tutorial-lohn-personal">5. Lohn</a>
+      <a href="/tutorial-steuern-gobd">6. Steuern</a>
+      <a href="/tutorial-automatisierung-betrieb">7. Betrieb</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="/">Startseite</a> <span>/</span> <a href="/handbuch">Handbuch</a> <span>/</span> <span aria-current="page">Kapitel 06</span>
+      </nav>
+      <h1>06 · Steuern, ELSTER, Rust-Ledger &amp; GoBD-Archiv</h1>
+      <p class="lead">Wie OpenEmployed deine Umsatzsteuer-Voranmeldung, Ertragsteuer-Rücklagen, den ELSTER-Versand und ein revisionssicheres GoBD-Archiv mit kryptografischer Hash-Kette zusammenführt.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" aria-label="Handbuch-Navigation">
+      <h2>Kapitel</h2>
+      <ul>
+        <li><a href="/handbuch">Übersicht &amp; Glossar</a></li>
+        <li><a href="/tutorial-erste-schritte">01 · Start &amp; Rechtsformen</a></li>
+        <li><a href="/tutorial-kalender-rechnungen">02 · Kalender, Vertrieb &amp; Rechnungen</a></li>
+        <li><a href="/tutorial-niederlassungen">03 · Niederlassungen &amp; BWA</a></li>
+        <li><a href="/tutorial-buchhaltung-banking">04 · Buchhaltung, Banking &amp; DATEV</a></li>
+        <li><a href="/tutorial-lohn-personal">05 · Lohn, SV-Werte &amp; Personal</a></li>
+        <li><a href="/tutorial-steuern-gobd" aria-current="page">06 · Steuern, ELSTER &amp; GoBD</a></li>
+        <li><a href="/tutorial-automatisierung-betrieb">07 · Workflows, API &amp; Betrieb</a></li>
+      </ul>
+      <div class="doc-toc">
+        <h2>Auf dieser Seite</h2>
+        <ul>
+          <li><a href="#ustva">UStVA: Soll- &amp; Ist-Versteuerung</a></li>
+          <li><a href="#elster">ELSTER-Versand (ERiC) &amp; ZM</a></li>
+          <li><a href="#ertragsteuern">Ertragsteuern, EÜR &amp; Rücklagen</a></li>
+          <li><a href="#ledger">GoBD &amp; Rust-Ledger (Hash-Kette)</a></li>
+          <li><a href="#archiv">Revisionssicheres Archiv &amp; S3</a></li>
+          <li><a href="#gobd-export">GoBD-Export (Z3) &amp; Prüfung</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-content">
+      <h2 id="ustva">Umsatzsteuer-Voranmeldung (Soll- &amp; Ist-Versteuerung)</h2>
+      <p>Unter <b>Steuern</b> (<code>/steuern</code>) berechnet OpenEmployed alle Kennzahlen der deutschen Umsatzsteuer-Voranmeldung direkt aus deinen festgeschriebenen Rechnungen, Zahlungen und gebuchten Belegen – jeder einzelne Posten ist per Klick bis zum Originalbeleg aufklappbar:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Kennzahl</th><th>Inhalt</th></tr></thead>
+          <tbody>
+            <tr><td><code>81</code> / <code>86</code></td><td>Steuerpflichtige Inlandsumsätze zu 19 % bzw. 7 % (auf volle Euro abgerundet inkl. Ausweis der exakten Rundungsdifferenz)</td></tr>
+            <tr><td><code>21</code> / <code>41</code> / <code>45</code></td><td>EU-B2B-Dienstleistungen (Reverse Charge), innergemeinschaftliche Lieferungen und nicht steuerbare Drittlandsumsätze</td></tr>
+            <tr><td><code>46</code> / <code>47</code></td><td>Steuerpflichtige Eingangsleistungen nach § 13b UStG (Reverse Charge)</td></tr>
+            <tr><td><code>66</code> / <code>67</code></td><td>Abziehbare Vorsteuer aus Inlandsrechnungen und §-13b-Leistungen (bei Kleinunternehmern automatisch ausgeblendet)</td></tr>
+            <tr><td><code>83</code></td><td>Verbleibende Umsatzsteuer-Vorauszahlung (Zahllast) bzw. Erstattungsanspruch</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>Ist-Versteuerung (§ 20 UStG):</b> Ist in deinem Firmenprofil <em>Ist-Versteuerung</em> aktiv, zieht die UStVA ausschließlich tatsächlich bezahlte Ausgangsrechnungen nach ihrem Zahlungsdatum heran. Teilzahlungen werden exakt anteilig auf alle enthaltenen Steuersätze aufgeteilt.</li>
+        <li><b>Kleinunternehmer (§ 19 UStG):</b> Reguläre UStVA-Fristen entfallen im Steuerkalender. Falls du Leistungen aus dem EU-/Drittland nach § 13b UStG beziehst, bleiben die Quartale dennoch abrufbar, sodass du die geschuldete §-13b-Steuer sauber ohne Vorsteuerabzug melden kannst.</li>
+        <li><b>Zeitraum festschreiben &amp; sperren:</b> Ein Klick auf <b>Festschreiben &amp; sperren</b> prüft zuerst, ob noch offene Belege oder unzugeordnete Umsätze im Zeitraum liegen, und sperrt den Monat anschließend im Rust-Ledger. Nachzügler-Belege aus einem gesperrten Monat werden automatisch mit ihrem Original-Belegdatum in der nächsten offenen Periode gebucht.</li>
+      </ul>
+
+      <h2 id="elster">ELSTER-Versand (ERiC), ZM &amp; Dauerfristverlängerung</h2>
+      <ul>
+        <li><b>Direktversand per ERiC:</b> Mit hinterlegtem ELSTER-Zertifikat (<code>.pfx</code>) und ERiC-Bibliothek überträgt OpenEmployed deine UStVA und Lohnsteuer-Anmeldung direkt verschlüsselt an das Finanzamt – inklusive Übertragungsprotokoll im Archiv.</li>
+        <li><b>Ohne ERiC:</b> Alle Kennzahlen lassen sich sauber ablesen oder als fertige Vorlage in <em>Mein ELSTER</em> übernehmen.</li>
+        <li><b>Zusammenfassende Meldung (ZM):</b> Listet alle EU-B2B-Umsätze je USt-IdNr. des Kunden automatisch auf.</li>
+        <li><b>Steuerkalender:</b> Zeigt alle fälligen Termine (UStVA, Dauerfristverlängerung/Sondervorauszahlung, ESt-/KSt-/GewSt-Vorauszahlungen) angepasst an deine Rechtsform – automatisch auf den nächsten Werktag verschoben.</li>
+      </ul>
+
+      <h2 id="ertragsteuern">Ertragsteuern, EÜR-Übersicht &amp; echte Rücklagen</h2>
+      <p>Damit am Jahresende keine böse Steuernachzahlung überrascht, rechnet OpenEmployed laufend deine geschätzten Ertragsteuern mit – exakt passend zu deiner Rechtsform und Gewinnermittlungsart:</p>
+      <ul>
+        <li><b>EÜR-Basis (§ 4 Abs. 3 EStG):</b> Für Einzelunternehmen, Freiberufler und GbR mit EÜR zählt das Zufluss-/Abflussprinzip (bezahlte Einnahmen minus bezahlte, steuerlich abziehbare Ausgaben).</li>
+        <li><b>Einzelunternehmen &amp; GbR:</b> Einkommensteuer nach § 32a EStG Grundtarif, Gewerbesteuer erst oberhalb des Freibetrags von <b>24.500 €</b> und automatische Anrechnung der Gewerbesteuer auf die Einkommensteuer nach <b>§ 35 EStG</b>.</li>
+        <li><b>Freiberufler (§ 18 EStG):</b> Einkommensteuer nach § 32a EStG + Soli (mit Freigrenze), <b>0 € Gewerbesteuer</b>.</li>
+        <li><b>UG &amp; GmbH:</b> 15 % Körperschaftsteuer + 5,5 % Solidaritätszuschlag + Gewerbesteuer (3,5 % × Hebesatz, ohne Freibetrag); bei der UG zusätzlich Ausweis der gesetzlichen 25-%-Ansparrücklage (§ 5a GmbHG).</li>
+        <li>Alle ermittelten Rücklagen fließen direkt in das <b>frei verfügbare Kapital</b> auf deiner Startseite ein.</li>
+      </ul>
+
+      <h2 id="ledger">GoBD &amp; der Rust-Festschreibungsdienst (Hash-Kette)</h2>
+      <p>Herzstück der GoBD-Konformität ist ein eigener, schlanker <b>Rust-Microservice</b> (<code>ledger</code>) mit eigener, strikt getrennter Datenbankrolle:</p>
+      <ul>
+        <li>Jede Festschreibung (Rechnung, Storno, Buchungssatz, Beleg, UStVA-Sperre, DATEV-Export) erhält eine fortlaufende, lückenlose Nummer und einen kryptografischen <b>SHA-256-Hash</b>, der den Hash des Vorgänger-Eintrags einschließt.</li>
+        <li>Die Anwendung selbst besitzt technisch <b>kein UPDATE- oder DELETE-Recht</b> auf versiegelte Datensätze (Least Privilege auf PostgreSQL-Ebene).</li>
+        <li>Ein täglicher Hintergrundjob verifiziert die komplette Hash-Kette. Bei jeder Abweichung löst OpenEmployed sofort einen Fehlerstatus und eine E-Mail-Alarmmeldung an die Geschäftsführung aus.</li>
+      </ul>
+
+      <h2 id="archiv">Revisionssicheres Dokumentenarchiv &amp; S3 Object Lock</h2>
+      <p>Unter <b>Archiv</b> (<code>/archiv</code>) sammelt OpenEmployed stündlich automatisch alle steuerrelevanten Unterlagen:</p>
+      <ul>
+        <li><b>Automatisch archiviert:</b> Alle ausgestellten Rechnungen (PDF + XML), gebuchten Eingangsbelege, Mahnungen, versendeten Angebote, signierten Verträge, Entgeltabrechnungen, SEPA-Dateien und jede versendete E-Mail im Originalformat (<code>.eml</code>).</li>
+        <li><b>Aufbewahrungsfristen:</b> Automatische Zuweisung nach AO/HGB (6, 8 oder 10 Jahre ab Ablauf des Kalenderjahres) inklusive Vernichtungssperre vor Fristablauf.</li>
+        <li><b>Volltextsuche:</b> Findet Belege, Rechnungsnummern, Lieferanten und Vertragstexte in Millisekunden.</li>
+        <li><b>Externe Spiegelung:</b> Spiegle dein Archiv automatisiert auf <b>S3-kompatiblen Speicher mit Object Lock (WORM)</b>, WebDAV oder eine externe Festplatte – inklusive täglicher Integritätsprüfung.</li>
+      </ul>
+
+      <h2 id="gobd-export">GoBD-Export (Z3) &amp; Verfahrensdokumentation</h2>
+      <p>Für eine steuerliche Außenprüfung erzeugst du unter <b>Buchhaltung → GoBD-Export (Z3)</b> mit einem Klick ein vollständiges Prüfarchiv im GDPdU/GoBD-Format inklusive Indexdatei, Journal, Konten, Belegen und Hash-Prüfskript. Im Repository liegt unter <code>docs/verfahrensdokumentation.md</code> zusätzlich eine vollständige Vorlage für deine individuelle GoBD-Verfahrensdokumentation bereit.</p>
+
+      <nav class="doc-pager" aria-label="Kapitel-Navigation">
+        <a href="/tutorial-lohn-personal"><span>← Zurück zu Kapitel 05</span><b>Lohn, SV-Werte &amp; Personal</b></a>
+        <a class="next" href="/tutorial-automatisierung-betrieb"><span>Weiter zu Kapitel 07 →</span><b>Workflows, API &amp; Betrieb</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="bilder/logo.svg" alt="" width="24" height="24"><span><b>Open</b><em>Employed</em></span></div>
+    <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
+      ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
+    <nav aria-label="Fußzeile">
+      <a href="/">Startseite</a>
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/impressum/">Impressum</a>
+      <a href="https://github.com/schlummer13/openemployed">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 05: Lohnabrechnung, automatische SV-Werte &amp; Personal – OpenEmployed Handbuch</title>
+  <meta name="description" content="Tutorial zu Lohnabrechnung nach amtlichem BMF-PAP, Midijob/Minijob, Dienstwagen, Pfändung (§ 850c ZPO), automatischem SV- &amp; Krankenkassen-Update (JSON-Feed &amp; ITSG-XML), DEÜV, Stempeluhr, Urlaub, Personalakte &amp; Mitarbeiter-Portal.">
+  <link rel="canonical" href="https://openemployed.de/tutorial-lohn-personal">
+  <link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d6662">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="OpenEmployed Startseite">
+      <img src="bilder/logo.svg" alt="" width="36" height="36">
+      <span><b>Open</b><em>Employed</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/#funktionen">Funktionen</a>
+      <a href="/handbuch" aria-current="page">Handbuch &amp; Tutorials</a>
+      <a href="/ueber-mich">Über den Entwickler</a>
+      <a href="/#start">Installation</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/schlummer13/openemployed">GitHub</a>
+  </div>
+  <div class="nav-sub">
+    <div class="wrap nav-sub-inner">
+      <a href="/handbuch">← Handbuch</a>
+      <a href="/tutorial-erste-schritte">1. Start</a>
+      <a href="/tutorial-kalender-rechnungen">2. Kalender</a>
+      <a href="/tutorial-niederlassungen">3. Standorte</a>
+      <a href="/tutorial-buchhaltung-banking">4. Banking</a>
+      <a href="/tutorial-lohn-personal">5. Lohn</a>
+      <a href="/tutorial-steuern-gobd">6. Steuern</a>
+      <a href="/tutorial-automatisierung-betrieb">7. Betrieb</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="/">Startseite</a> <span>/</span> <a href="/handbuch">Handbuch</a> <span>/</span> <span aria-current="page">Kapitel 05</span>
+      </nav>
+      <h1>05 · Lohnabrechnung, automatische SV-Werte &amp; Personal</h1>
+      <p class="lead">Gehälter rechtssicher selbst abrechnen nach amtlichem BMF-Programmablaufplan, Sozialversicherungswerte automatisch aktuell halten und das komplette Personalwesen an einem Ort steuern.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" aria-label="Handbuch-Navigation">
+      <h2>Kapitel</h2>
+      <ul>
+        <li><a href="/handbuch">Übersicht &amp; Glossar</a></li>
+        <li><a href="/tutorial-erste-schritte">01 · Start &amp; Rechtsformen</a></li>
+        <li><a href="/tutorial-kalender-rechnungen">02 · Kalender, Vertrieb &amp; Rechnungen</a></li>
+        <li><a href="/tutorial-niederlassungen">03 · Niederlassungen &amp; BWA</a></li>
+        <li><a href="/tutorial-buchhaltung-banking">04 · Buchhaltung, Banking &amp; DATEV</a></li>
+        <li><a href="/tutorial-lohn-personal" aria-current="page">05 · Lohn, SV-Werte &amp; Personal</a></li>
+        <li><a href="/tutorial-steuern-gobd">06 · Steuern, ELSTER &amp; GoBD</a></li>
+        <li><a href="/tutorial-automatisierung-betrieb">07 · Workflows, API &amp; Betrieb</a></li>
+      </ul>
+      <div class="doc-toc">
+        <h2>Auf dieser Seite</h2>
+        <ul>
+          <li><a href="#mitarbeiter">Mitarbeiter &amp; Beschäftigungsarten</a></li>
+          <li><a href="#lohnlauf">Monatlicher Lohnlauf</a></li>
+          <li><a href="#lohnarten">Midijob, Dienstwagen &amp; Pfändung</a></li>
+          <li><a href="#sv-auto">Automatische SV-Werte &amp; ITSG-XML</a></li>
+          <li><a href="#meldungen">DEÜV, Beitragsnachweis &amp; LStA</a></li>
+          <li><a href="#stempeluhr">Stempeluhr, Zeitkonto &amp; Urlaub</a></li>
+          <li><a href="#personalakte">Personalakte &amp; Mitarbeiter-Portal</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-content">
+      <h2 id="mitarbeiter">Mitarbeiterstamm &amp; Beschäftigungsarten</h2>
+      <p>Unter <b>Mitarbeiter &amp; Lohn</b> (<code>/mitarbeiter</code>) pflegst du alle Beschäftigten inklusive automatischer Prüfung von Mindestlohn und Minijob-Grenze:</p>
+      <ul>
+        <li><b>Beschäftigungsarten:</b> Sozialversicherungspflichtig (Personengruppe 101), Minijob (109), Werkstudent (106) sowie Gesellschafter-Geschäftsführer (unter <code>/gehaelter</code> gepflegt und automatisch im Lohnlauf enthalten).</li>
+        <li><b>Steuer &amp; SV:</b> Steuer-ID, Steuerklasse (I–VI inkl. Faktorverfahren bei IV), Kinderfreibeträge, Konfession (8 % BY/BW, sonst 9 %), Anzahl Kinder unter 25 (für die gestaffelte Pflegeversicherung), Krankenkasse per Schnellauswahl aus der integrierten Krankenkassen-Tabelle oder private Krankenversicherung (PKV-Zuschuss).</li>
+        <li><b>Niederlassung &amp; Arbeitszeit:</b> Zuordnung zu einer Niederlassung (für die automatische Standort-Lohnbuchung), individuelle Arbeitstage (z. B. Mo–Mi bei Teilzeit) und Jahresurlaub inkl. Eintrittsjahr-Rechner.</li>
+      </ul>
+
+      <h2 id="lohnlauf">Schritt für Schritt: Der monatliche Lohnlauf</h2>
+      <ol class="steps">
+        <li><strong>Lohnlauf anlegen</strong> Wähle unter <b>Mitarbeiter &amp; Lohn → Lohnabrechnung</b> den Monat und klicke auf <b>Lohnlauf anlegen</b>. Alle aktiven Mitarbeiter werden automatisch berechnet (bei Ein- oder Austritt im Monat taggenau anteilig nach der 30-Tage-Methode).</li>
+        <li><strong>Stunden &amp; Sonderpositionen prüfen</strong> Bei Stundenlöhnen übernimmt OpenEmployed automatisch die Netto-Arbeitszeiten aus der Stempeluhr (nach gesetzlicher Pause) – du kannst sie jederzeit überschreiben. Unter <em>Lohnpositionen</em> fügst du Einmalzahlungen (Bonus, Urlaubs-/Weihnachtsgeld nach § 39b Abs. 3 EStG), 50-€-Sachbezugsgutscheine, Auslagenerstattungen oder Vorschüsse hinzu.</li>
+        <li><strong>Entgeltbescheinigung prüfen</strong> Jede Zeile erzeugt eine vollständige <b>Entgeltbescheinigung nach § 108 Abs. 3 GewO / EBV</b> als PDF – inklusive Beitragsgruppenschlüssel, Steuer-/SV-Brutto, Einzelabzügen, Jahreskumulation und Urlaubskonto.</li>
+        <li><strong>Freigeben &amp; buchen</strong> Mit der Freigabe werden alle Abrechnungen unveränderlich festgeschrieben, die Lohnbuchung wird (pro Niederlassung aufgeteilt!) ins Journal gebucht und die PDFs erscheinen sofort im Mitarbeiter-Portal.</li>
+        <li><strong>SEPA-Auszahlung &amp; Zahlungsbuchung</strong> Erzeuge die SEPA-Überweisungsdatei (<code>pain.001</code>) für Nettolöhne (inkl. etwaiger Pfändungsbeträge an Gläubiger) und markiere Nettolöhne, Lohnsteuer (Frist 10. des Folgemonats) und SV-Beiträge (drittletzter Bankarbeitstag) mit einem Klick als bezahlt.</li>
+      </ol>
+
+      <h2 id="lohnarten">Midijob, Dienstwagen, Mutterschutz &amp; Pfändung</h2>
+      <ul>
+        <li><b>Lohnsteuer nach BMF-PAP:</b> Centgenau aus dem offiziellen Programmablaufplan des Bundesfinanzministeriums generiert und gegen den amtlichen BMF-Lohnsteuerrechner getestet.</li>
+        <li><b>Midijob / Übergangsbereich (§ 20a SGB IV):</b> Zwischen Minijob-Grenze und 2.000 € berechnet OpenEmployed automatisch die reduzierte beitragspflichtige Einnahme, den eigenen AN-Bemessungswert und Faktor F.</li>
+        <li><b>Dienstwagen:</b> 1 % (Verbrenner), 0,5 % (Hybrid) oder 0,25 % (reines Elektroauto) vom Bruttolistenpreis plus 0,03 % je Entfernungskilometer abzüglich Zuzahlung.</li>
+        <li><b>Krankheit, Elternzeit &amp; Mutterschutz:</b> Automatische Berechnung des steuerfreien Zuschusses zum Mutterschaftsgeld (Nettoentgelt/Tag − 13 €) sowie Unterbrechung ab Tag 43 Krankheit (Krankengeld).</li>
+        <li><b>Lohnpfändung (§ 850c ZPO):</b> Gläubiger, Rangfolge und Unterhaltsberechtigte hinterlegen – der pfändbare Betrag wird automatisch berechnet (inkl. hälftig unpfändbarer Überstunden), ausgewiesen und über dieselbe SEPA-Datei an den Gläubiger überwiesen.</li>
+      </ul>
+
+      <h2 id="sv-auto">Automatische Sozialversicherungswerte &amp; Krankenkassen (ohne Update)</h2>
+      <p>Beitragsbemessungsgrenzen, Beitragssätze (RV, AV, KV, PV), Mindestlohn, Minijob-Grenze und Krankenkassen-Zusatzbeiträge ändern sich jedes Jahr. In OpenEmployed sind sie <b>nicht hart im Code verdrahtet</b>, sondern liegen versioniert pro Jahr in der Datenbank (<code>/mitarbeiter?tab=sv</code>).</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Aktualisierungsweg</th><th>Wie es funktioniert</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. Automatischer Feed (JSON oder ITSG-XML)</b></td><td>Hinterlege unter <em>System &amp; Integrationen → Lohn &amp; SV-Werte</em> eine HTTPS-URL (<code>SV_VALUES_URL</code>) zu einem JSON-Feed oder der amtlichen <b>ITSG/GKV-AG Stammdatendatei (XML nach § 98a SGB IV)</b>. Der wöchentliche Hintergrundjob prüft jeden Montag automatisch auf neue Werte.</td></tr>
+            <tr><td><b>2. Datei-Upload (ITSG-XML / JSON)</b></td><td>Administratoren laden eine heruntergeladene ITSG-XML- oder JSON-Datei direkt im Tab <em>SV-Werte</em> hoch – alle Krankenkassen-Zusatzbeiträge, U1/U2-Sätze und Rechengrößen werden sofort übernommen.</td></tr>
+            <tr><td><b>3. Manuelle Pflege &amp; BMF-PAP-Prüfung</b></td><td>Jedes Jahr lässt sich bei Bedarf manuell anpassen. Zusätzlich prüft OpenEmployed beim Sync, ob das BMF bereits einen neuen Lohnsteuer-Programmablaufplan (PAP) veröffentlicht hat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout tip">
+        <strong>Eingebaute Sicherheits- &amp; Plausibilitätsprüfung</strong>
+        <p>Jeder importierte Datensatz wird gegen strenge Plausibilitätsgrenzen (z. B. realistische BBG-Spannen und Beitragssätze) geprüft, per SHA-256-Hash protokolliert und im Audit-Log festgehalten. Änderungen sind strikt auf Benutzer mit <code>admin:write</code> beschränkt.</p>
+      </div>
+
+      <h2 id="meldungen">DEÜV-Meldungen, Beitragsnachweise &amp; Lohnsteuer</h2>
+      <ul>
+        <li><b>Lohnsteuer-Anmeldung:</b> Nach Freigabe stehen alle ELSTER-Kennzahlen (Kz 86, 42, 49, 61/62, 83) fertig bereit – direkt per ERiC übermittelbar oder als XML für Mein ELSTER.</li>
+        <li><b>DEÜV &amp; Beitragsnachweise:</b> Anmeldung (10), Abmeldung (30), Unterbrechung (51/52), Ende unbezahlter Urlaub (34), Jahresmeldung (50) sowie monatliche Beitragsnachweise je Krankenkasse &amp; Minijob-Zentrale mit Fristüberwachung unter <em>Zu erledigen</em>.</li>
+        <li><b>Lohnsteuerbescheinigung:</b> Zum Jahresende erzeugt OpenEmployed per Klick die vollständige Jahres-Lohnsteuerbescheinigung (Zeilen 1–28) als PDF für jeden Mitarbeiter.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Empfehlung für den Start</strong>
+        <p>Elektronische DEÜV-/Beitragsnachweis-Übermittlungen erfolgen bis zur zertifizierten Schnittstelle über das kostenlose SV-Meldeportal oder deine Kanzlei. Rechne vor dem vollständigen Umstieg mindestens einen Monat parallel mit dem bisherigen Lohnbüro ab.</p>
+      </div>
+
+      <h2 id="stempeluhr">Stempeluhr, Arbeitszeitkonto, Urlaub &amp; Feiertage</h2>
+      <ul>
+        <li><b>Stempeluhr (<code>/stempeluhr</code>):</b> Ein- und Ausstempeln mit einem Klick, automatischem Abzug der gesetzlichen Pausenzeit nach ArbZG und Nachtragsmöglichkeit bei Vergessen.</li>
+        <li><b>Arbeitszeitkonto:</b> Berechnet automatisch Soll- vs. Ist-Stunden je Arbeitstag, berücksichtigt individuelle Wochenarbeitstage, halbe Tage und Feiertage und führt das Überstundenkonto (inkl. Auszahlungsübernahme in den Lohnlauf).</li>
+        <li><b>Urlaub &amp; Abwesenheiten (<code>/abwesenheit</code>):</b> Urlaubsanträge mit Genehmigungsworkflow, Krankmeldungen (inkl. Hinweis auf eAU-Abruf), Team-Abwesenheitskalender und vorausberechnete <b>gesetzliche Feiertage aller 16 Bundesländer</b> (1900–2200) plus eigene Betriebsferien.</li>
+      </ul>
+
+      <h2 id="personalakte">Digitale Personalakte, On-/Offboarding &amp; Mitarbeiter-Portal</h2>
+      <ul>
+        <li><b>Digitale Personalakte:</b> Arbeitsverträge aus Vorlagen erzeugen, direkt über Documenso (oder unter Prüfung der Schriftform) signieren lassen, Zeugnisse, Bescheinigungen und Dokumente strukturiert je Mitarbeiter ablegen.</li>
+        <li><b>On- &amp; Offboarding-Checklisten:</b> Standardisierte Aufgabenlisten für Ein- und Austritte (Hardware, Zugänge, Belehrungen, Schlüsselrückgabe, Zeugnis).</li>
+        <li><b>Mitarbeiter-Portal (<code>/portal</code>):</b> Mitarbeiter loggen sich passwortlos per E-Mail-Einmalcode ein, laden ihre Entgeltabrechnungen als PDF herunter und pflegen Anschrift oder Bankverbindung selbst (Steuermerkmale bleiben schreibgeschützt).</li>
+      </ul>
+
+      <nav class="doc-pager" aria-label="Kapitel-Navigation">
+        <a href="/tutorial-buchhaltung-banking"><span>← Zurück zu Kapitel 04</span><b>Buchhaltung, Banking &amp; DATEV</b></a>
+        <a class="next" href="/tutorial-steuern-gobd"><span>Weiter zu Kapitel 06 →</span><b>Steuern, ELSTER &amp; GoBD</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="bilder/logo.svg" alt="" width="24" height="24"><span><b>Open</b><em>Employed</em></span></div>
+    <p>Open Source unter der <a href="https://github.com/schlummer13/openemployed/blob/main/LICENSE">AGPL-3.0</a> ·
+      ersetzt keine Steuer- oder Rechtsberatung · Created by Florian Fenzl</p>
+    <nav aria-label="Fußzeile">
+      <a href="/">Startseite</a>
+      <a href="/handbuch">Handbuch</a>
+      <a href="/ueber-mich">Über mich</a>
+      <a href="https://floriancode.de/impressum/">Impressum</a>
+      <a href="https://github.com/schlummer13/openemployed">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
