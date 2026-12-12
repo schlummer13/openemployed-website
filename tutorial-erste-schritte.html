@@ -81,12 +81,21 @@
     </aside>
 
     <article class="doc-content">
-      <h2 id="voraussetzungen">Systemvoraussetzungen</h2>
-      <p>OpenEmployed läuft vollständig in Docker-Containern. Du brauchst keine manuelle Python-, Node- oder Rust-Installation auf dem Host.</p>
+      <h2 id="voraussetzungen">System- &amp; Server-Mindestanforderungen</h2>
+      <p>OpenEmployed läuft vollständig in Docker-Containern auf jedem 64-Bit-Linux-Server (z. B. Debian 12/13 oder Ubuntu LTS) oder lokal auf macOS/Windows (WSL2). Anbieterabhängigkeiten gibt es keine – entscheidend sind nur die Ressourcen:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Profil</th><th>CPU</th><th>RAM</th><th>SSD / NVMe</th><th>Einsatz</th></tr></thead>
+          <tbody>
+            <tr><td><b>Minimum (ohne lokale KI)</b></td><td>2 vCPU</td><td>4 GB</td><td>40 GB</td><td>Zuverlässiger Betrieb mit <code>AI_PROVIDER=none</code>, E-Rechnungen &amp; Regel-Buchung</td></tr>
+            <tr><td><b>Empfohlen (Dauerbetrieb)</b></td><td>4 vCPU</td><td>8 GB</td><td>100 GB</td><td>Produktivbetrieb inkl. Documenso, automatischen Backups &amp; Reserven</td></tr>
+            <tr><td><b>Mit lokaler KI (Ollama)</b></td><td>8 vCPU</td><td>16 GB</td><td>150+ GB</td><td>Lokale Belegerkennung (<code>qwen2.5vl:3b</code> auf CPU; mit GPU ≥ 12 GB VRAM deutlich schneller)</td></tr>
+          </tbody>
+        </table>
+      </div>
       <ul>
-        <li><b>Docker Engine + Docker Compose v2</b> (Linux, macOS oder Windows mit WSL2)</li>
-        <li><b>Werkzeuge:</b> <code>git</code>, <code>make</code>, <code>openssl</code> und <code>python3</code></li>
-        <li><b>Hardware:</b> 2–4 GB RAM reichen für den regulären Betrieb; für lokale KI-Belegerkennung mit Ollama empfehlen sich 8 GB RAM (oder eine GPU). Ohne lokale KI lässt sich OpenEmployed genauso gut regelbasiert nutzen.</li>
+        <li><b>Software auf dem Host:</b> Docker Engine + Docker Compose v2, <code>git</code>, <code>make</code>, <code>openssl</code> und <code>python3</code>.</li>
+        <li><b>Für den Server-Betrieb:</b> eigene Domain (DNS-Records für <code>app</code>, <code>portal</code>, <code>sign</code>), Reverse-Proxy mit TLS (z. B. nginx + Let's Encrypt) und ein externer Speicherort für tägliche Backups.</li>
       </ul>
 
       <h2 id="lokal">In 5 Minuten lokal ausprobieren (ohne E-Mail-Risiko)</h2>
@@ -117,7 +126,7 @@ make demo</code></pre>
       </div>
 
       <h2 id="server">Produktiv-Installation auf deinem Server</h2>
-      <p>Für den produktiven Einsatz auf einem eigenen Linux-VPS (z. B. Hetzner, netcup, IONOS) nutzt du <code>make install</code>. Alle Container-Ports lauschen dabei ausschließlich auf <code>127.0.0.1</code>; die TLS-Verschlüsselung übernimmt ein vorgeschalteter Reverse-Proxy (fertige nginx-Vorlage unter <code>infra/nginx/openemployed.conf</code>).</p>
+      <p>Für den produktiven Einsatz auf einem eigenen Linux-Server nutzt du <code>make install</code>. Alle Container-Ports lauschen dabei ausschließlich auf <code>127.0.0.1</code>; die TLS-Verschlüsselung übernimmt ein vorgeschalteter Reverse-Proxy (fertige nginx-Vorlage unter <code>infra/nginx/openemployed.conf</code>).</p>
       <div class="code">
         <div class="code-head"><i></i><i></i><i></i><span>Server-Terminal</span></div>
 <pre><code>git clone https://github.com/schlummer13/openemployed.git
