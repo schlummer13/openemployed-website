@@ -113,10 +113,12 @@ result = {
 }</code></pre>
       </div>
 
-      <h2 id="api">REST-API &amp; signierte Webhooks</h2>
+      <h2 id="api">Feste MCP-Module (statt Ollama), REST-API &amp; Webhooks</h2>
+      <p>Statt einer ressourcenintensiven Ollama-Installation bietet OpenEmployed unter <b>System &amp; Integrationen → KI &amp; MCP-Server</b> sechs feste, einzeln zuschaltbare <b>MCP-Module</b> (Model Context Protocol, <code>POST /api/mcp</code>) – standardmäßig alle ausgeschaltet:</p>
       <ul>
-        <li><b>REST-API:</b> Nahezu jede Funktion der Weboberfläche ist über <code>/api/…</code> erreichbar. Unter <b>System → API-Schlüssel</b> erzeugt die Geschäftsführung zeitlich begrenzte oder bereichsbezogene Schlüssel für Skripte, n8n oder eigene Frontends.</li>
-        <li><b>Signierte Webhooks:</b> Abonniere Systemereignisse per Webhook-URL – jeder Aufruf wird mit einem HMAC-SHA256-Header signiert und bei temporären Fehlern automatisch mit Backoff wiederholt.</li>
+        <li><b>Rechnungen, Kunden &amp; Kalender</b> (<code>mcp_invoices</code>), <b>Belege &amp; Lieferanten</b> (<code>mcp_receipts</code>), <b>Buchhaltung, BWA &amp; Bank</b> (<code>mcp_accounting</code>), <b>Steuern, UStVA &amp; EÜR</b> (<code>mcp_taxes</code>), <b>Lohn &amp; Personal</b> (<code>mcp_payroll</code>) sowie <b>Handbuch &amp; Archiv-Suche</b> (<code>mcp_handbook</code>).</li>
+        <li><b>Sicherheitsgrenze:</b> Externe KI-Clients (Claude, Cursor, Antigravity, n8n …) authentifizieren sich über reguläre API-Schlüssel (<code>Authorization: Bearer sl_…</code>) inklusive voller Rollenprüfung. GoBD-Festschreibung, Storno, Lohnfreigabe und SEPA bleiben für MCP grundsätzlich technisch gesperrt.</li>
+        <li><b>REST-API &amp; Webhooks:</b> Alle Funktionen sind über <code>/api/…</code> erreichbar; Webhooks liefern Ereignisse HMAC-SHA256-signiert mit automatischem Retry aus.</li>
       </ul>
 
       <h2 id="rollen">Rollen, 2FA &amp; mehrere Firmen (Mandanten)</h2>
@@ -145,8 +147,14 @@ result = {
         <li><b>Budgets (<code>/budgets</code>):</b> Monatliche Kostenbudgets je Bereich mit Ampel-Warnung bei Überschreitung.</li>
       </ul>
 
-      <h2 id="betrieb">Server-Betrieb, Backups, Wiederherstellung &amp; Updates</h2>
-      <p>Für einen sorgenfreien Dauerbetrieb bringt OpenEmployed alle Wartungsskripte direkt im <code>Makefile</code> mit:</p>
+      <h2 id="betrieb">Automatische GitHub-Updates, 1-Klick-Update, Backups &amp; Restore</h2>
+      <p>Unter <b>System &amp; Integrationen → Version &amp; Sicherung</b> prüft OpenEmployed <b>einmal täglich um 03:00 Uhr</b> automatisch auf GitHub, ob eine neue Version vorliegt, und spielt das Update bei aktiviertem Auto-Update vollständig selbstständig ein. Ein Klick auf <b>Auf GitHub prüfen</b> oder <b>Update jetzt durchführen</b> erledigt denselben Ablauf jederzeit manuell in der Weboberfläche:</p>
+      <ol class="steps">
+        <li><strong>Vollständige Datenbanksicherung</strong> Der isolierte <code>updater</code>-Container sichert zuerst beide Datenbanken (inkl. SHA-256-Prüfung). Schlägt das Backup fehl, bricht das Update sofort ab.</li>
+        <li><strong>Neue Version von GitHub ziehen</strong> Führt <code>git pull --ff-only</code> auf dem konfigurierten Branch aus.</li>
+        <li><strong>Container neu bauen &amp; Migrationen ausführen</strong> Baut die Dienste neu, startet sie geordnet und führt <code>alembic upgrade head</code> aus.</li>
+      </ol>
+      <p>Alternativ stehen alle Wartungsbefehle auch auf der Kommandozeile bereit:</p>
       <div class="code">
         <div class="code-head"><i></i><i></i><i></i><span>Server-Wartung</span></div>
 <pre><code><span class="c"># Sofortige, geprüfte Datenbanksicherung (zusätzlich zum täglichen Auto-Backup)</span>

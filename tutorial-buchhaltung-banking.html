@@ -98,24 +98,22 @@
         <li><b>KI-Kontierung auf Klick:</b> Für Sonderbelege kann die KI (lokal via Ollama oder optional Claude) Aufwandskonten inkl. Aufteilung vorschlagen und begründen; die Steuer- und Gegenbuchungen ergänzt die Regel-Engine immer deterministisch und centgenau.</li>
       </ul>
 
-      <h2 id="open-banking">Open Banking / PSD2: N26, Revolut, Qonto, ING &amp; DKB anbinden</h2>
-      <p>Viele moderne Geschäftskonten und Neobanken (wie <b>N26</b>, <b>Revolut</b>, <b>Qonto</b>, <b>Vivid</b> oder <b>Bunq</b>) bieten kein klassisches FinTS/HBCI mehr an. Deshalb unterstützt OpenEmployed neben FinTS das europäische <b>PSD2 Open Banking</b> über zwei führende Schnittstellen:</p>
+      <h2 id="open-banking">Subsembly FINTS/Connect (Token angeben &amp; loslegen) &amp; Open Banking</h2>
+      <p>Statt für jede einzelne Bank klassische FinTS-URLs herauszusuchen oder an fehlendem FinTS bei Neobanken (wie <b>N26</b>, <b>Revolut</b>, <b>Qonto</b>, <b>PayPal</b> oder <b>Amex</b>) zu scheitern, bindest du deine Konten direkt über <b>Subsembly FINTS/Connect</b> an – zusätzlich bleiben direktes Open Banking (PSD2) und die Wise API verfügbar:</p>
       <div class="table-wrap">
         <table class="doc-table">
-          <thead><tr><th>Anbieter</th><th>Ideal für</th><th>Konfiguration</th></tr></thead>
+          <thead><tr><th>Anbieter</th><th>Ideal für</th><th>Konfiguration (im laufenden Betrieb)</th></tr></thead>
           <tbody>
-            <tr><td><b>Enable Banking (PSD2)</b></td><td>N26, Revolut, Qonto, ING, DKB, Commerzbank, Sparkassen &amp; über 2.500 EU-Banken</td><td>App-ID &amp; privater RSA-Schlüssel unter <em>System &amp; Integrationen → Open Banking</em></td></tr>
-            <tr><td><b>GoCardless Bank Account Data</b></td><td>Über 2.300 europäische Banken inkl. Neobanken (ehem. Nordigen)</td><td>Secret ID &amp; Secret Key unter <em>System &amp; Integrationen → Open Banking</em></td></tr>
+            <tr><td><b>Subsembly FINTS/Connect (empfohlen)</b></td><td>N26, Revolut, Qonto, Finom, Kontist, PayPal, Amex, ING Business, DKB, Commerzbank, Sparkassen &amp; Volksbanken (nur 1× alle 180 Tage SCA!)</td><td>Token aus <a href="https://subsembly.com/shop/" target="_blank" rel="noopener">subsembly.com/shop</a> + Benutzerkennung &amp; <b>FinTS-Produkt-ID</b> unter <em>System &amp; Integrationen → Banking &amp; FINTS/Connect</em> (BLZ <code>92020000</code> &amp; <code>https://banksapi.io/fints</code> sind fest hinterlegt)</td></tr>
+            <tr><td><b>Enable Banking / GoCardless (PSD2)</b></td><td>Alternative direkte PSD2-Anbindung für über 2.500 EU-Banken</td><td>App-ID &amp; RSA-Schlüssel bzw. Secret unter <em>System &amp; Integrationen → Banking &amp; FINTS/Connect</em></td></tr>
             <tr><td><b>Wise Business API</b></td><td>Wise EUR- und Fremdwährungskonten</td><td>Read-Only API-Token direkt im Banking-Tab hinterlegen</td></tr>
-            <tr><td><b>FinTS / HBCI</b></td><td>Sparkassen, Volksbanken, GLS, Skatbank, klassische Hausbanken</td><td>BLZ, FinTS-URL &amp; Anmeldename; PIN wird nie gespeichert, TAN-Dialog läuft sicher über die Datenbank</td></tr>
           </tbody>
         </table>
       </div>
       <ol class="steps">
-        <li><strong>PSD2-Anbieter einmalig hinterlegen</strong> Öffne <b>Einstellungen → System &amp; Integrationen</b> und trage deine Zugangsdaten für <b>Enable Banking</b> oder <b>GoCardless</b> ein (werden verschlüsselt in der Datenbank gespeichert).</li>
-        <li><strong>Bank suchen &amp; verbinden</strong> Wechsle zu <b>Buchhaltung → Bank &amp; Zahlungsabgleich</b>, klicke auf <b>Bank per Open Banking verbinden</b>, suche z. B. <em>„N26“</em> und wähle Geschäfts- oder Privatkonto.</li>
-        <li><strong>In der Banking-App freigeben</strong> Du wirst sicher per OAuth zur Bank geleitet und bestätigst den Lesezugriff (gilt nach PSD2-Regel für 90 Tage; OpenEmployed warnt rechtzeitig 14 Tage vor Ablauf).</li>
-        <li><strong>Automatischer Umsatzabruf</strong> Der Hintergrundjob holt alle Umsätze und Kontostände automatisch ab – ganz ohne offene Datenbank-Transaktion während externer API-Abrufe.</li>
+        <li><strong>FinTS-Produkt-ID &amp; Subsembly-Token live eintragen</strong> Öffne <b>System &amp; Integrationen → Banking &amp; FINTS/Connect</b> und hinterlege deine FinTS-Produkt-ID sowie optional deine Standard-Benutzerkennung und dein Subsembly FINTS/Connect Token – sofort im laufenden Betrieb ohne Neustart aktiv.</li>
+        <li><strong>Bankkonto verbinden</strong> Wechsle zu <b>Buchhaltung → Bank &amp; Zahlungsabgleich</b>, klicke auf <b>+ Subsembly FINTS/Connect</b>, gib Bezeichnung &amp; IBAN an und speichere.</li>
+        <li><strong>Automatischer Umsatzabruf</strong> Umsätze werden per Klick oder automatisch alle 6 Stunden im Hintergrund abgerufen – ohne TAN-Abfrage bei jedem Lauf und ohne offene DB-Transaktion während externer API-Abrufe.</li>
       </ol>
 
       <h2 id="wise-fints">Wise API, FinTS/HBCI &amp; Datei-Import (CAMT, MT940, N26-CSV)</h2>

@@ -29,10 +29,8 @@ OpenEmployed richtet sich an **Einzelunternehmen (inkl. Kleinunternehmer nach §
 
 ## Server-Mindestanforderungen (anbieterneutral)
 
-- Minimum (ohne lokale KI, `AI_PROVIDER=none`): 2 vCPU, 4 GB RAM, 40 GB SSD/NVMe, 64-Bit-Linux mit Docker & Docker Compose v2
-- Empfohlen (zuverlässiger Dauerbetrieb inkl. Documenso & Backups): 4 vCPU, 8 GB RAM, 100 GB SSD/NVMe
-- Mit lokaler KI auf CPU (`qwen2.5vl:3b`): 8 vCPU, 16 GB RAM, 150+ GB SSD/NVMe
-- Mit lokaler KI schnell (`qwen2.5vl:7b`): 8+ vCPU + GPU (≥ 12 GB VRAM), 16–24 GB RAM, 250+ GB SSD/NVMe
+- Minimum (Solo / kleines Team): 2 vCPU, 4 GB RAM, 40 GB SSD/NVMe, 64-Bit-Linux mit Docker & Docker Compose v2
+- Empfohlen (zuverlässiger Dauerbetrieb inkl. Documenso, MCP-Modulen & automatischen GitHub-Updates): 4 vCPU, 8 GB RAM, 100 GB SSD/NVMe
 
 ## Architektur & Stack
 
@@ -40,7 +38,9 @@ OpenEmployed richtet sich an **Einzelunternehmen (inkl. Kleinunternehmer nach §
 - Backend: Python 3.12, FastAPI, SQLAlchemy (async), Alembic
 - Festschreibung (GoBD): Rust (`ledger`-Service mit eigener DB-Rolle, lückenlosen Nummernkreisen und SHA-256-Hash-Kette)
 - Datenbank: PostgreSQL 17
-- Lokale KI (optional): Ollama (`qwen2.5vl`)
+- KI-Integration: 6 feste, einzeln im laufenden Betrieb zuschaltbare MCP-Module (`POST /api/mcp`, JSON-RPC 2.0, kein Ollama)
+- Banking: Subsembly FINTS/Connect (`subsembly.com/shop`, BLZ `92020000`, `https://banksapi.io/fints`), optional Enable Banking / GoCardless (PSD2) & Wise API; FinTS-Produkt-ID & ELSTER-Hersteller-ID live in der App konfigurierbar
+- Selbst-Update: Isolierter `updater`-Container für tägliche automatische & 1-Klick-GitHub-Updates (Backup → git pull → Neubau → Migrationen)
 - Workflow-Sandbox: Isolierter Python-Container ohne Dateisystem- und internen Netzwerkzugriff
 - Digitale Signaturen: Documenso (selbst gehostet, automatisch vorverbunden)
 - Betrieb: Docker Compose, nginx/Caddy Reverse-Proxy, automatisierte tägliche Backups
